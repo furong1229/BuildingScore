@@ -1,0 +1,86 @@
+[
+  {
+    "id": "temple",
+    "title": "Hall of Prayer for Good Harvest.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG",
+    "image": "assets/temple.jpg",
+    "style": "china"
+  },
+  {
+    "id": "taj",
+    "title": "Taj Mahal in March 2004.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg",
+    "image": "assets/taj.jpg",
+    "style": "arab"
+  },
+  {
+    "id": "cathedral",
+    "title": "Notre Dame de Paris, East View 140207 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_Paris,_East_View_140207_1.jpg",
+    "image": "assets/cathedral.jpg",
+    "style": "europe"
+  },
+  {
+    "id": "bauhaus",
+    "title": "Bauhaus Dessau.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bauhaus_Dessau.jpg",
+    "image": "assets/bauhaus.jpg",
+    "style": "modern"
+  },
+  {
+    "id": "guggenheim",
+    "title": "Guggenheim Bilbao. Exterior.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Guggenheim_Bilbao._Exterior.jpg",
+    "image": "assets/guggenheim.jpg",
+    "style": "modern"
+  },
+  {
+    "id": "forbidden",
+    "title": "File:Hall of Supreme Harmony 2010.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_2010.jpg",
+    "image": "assets/forbidden.jpg",
+    "style": "china"
+  },
+  {
+    "id": "potala",
+    "title": "File:Potala Palace westside front detail on 20 May 2014.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Potala_Palace_westside_front_detail_on_20_May_2014.jpg",
+    "image": "assets/potala.jpg",
+    "style": "china"
+  },
+  {
+    "id": "cologne",
+    "title": "File:Cologne Germany Cologne-Cathedral-West-Facade-01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Cologne-Cathedral-West-Facade-01.jpg",
+    "image": "assets/cologne.jpg",
+    "style": "europe"
+  },
+  {
+    "id": "pantheon",
+    "title": "File:Façade of the Pantheon, Rome, Italy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_the_Pantheon,_Rome,_Italy.jpg",
+    "image": "assets/pantheon.jpg",
+    "style": "europe"
+  },
+  {
+    "id": "blue-mosque",
+    "title": "File:Exterior of Sultan Ahmed I Mosque in Istanbul, Turkey 002.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg",
+    "image": "assets/blue-mosque.jpg",
+    "style": "arab"
+  },
+  {
+    "id": "sultan-mosque",
+    "title": "File:The facade of the Sultan Mosque facing Bussorah Street.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_facade_of_the_Sultan_Mosque_facing_Bussorah_Street.jpg",
+    "image": "assets/sultan-mosque.jpg",
+    "style": "arab"
+  },
+  {
+    "id": "fallingwater",
+    "title": "Fallingwater - DSC05643.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Fallingwater_-_DSC05643.JPG",
+    "image": "assets/fallingwater.jpg",
+    "style": "modern"
+  }
+]

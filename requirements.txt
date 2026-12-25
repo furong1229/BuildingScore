@@ -1,0 +1,7 @@
+# Python 3.13 required by the tested SAM 3 MLX adapter.
+sam3-mlx==0.4.2
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+playwright==1.65.3
+scipy==1.18.1
+numpy==2.5.5

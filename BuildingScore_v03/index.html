@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuildingScore｜建筑即乐谱</title><style> *{box-sizing:border-box}body{margin:0;background:#141719;color:#e7e4de;font:14px system-ui,sans-serif}header{padding:22px 4vw;border-bottom:1px solid #393d3f;display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;margin:0;letter-spacing:.04em}small,.muted{color:#a6a9a7}main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:24px 4vw;max-width:1440px;margin:auto}section,aside{min-width:0}.stage{position:relative;display:flex;justify-content:center;background:#0b0e10;border:1px solid #3a3e40;min-height:200px}.stage canvas{max-width:100%;width:min(100%,calc(61vh * var(--image-ratio,.825)));height:auto;max-height:65vh;display:block;object-fit:contain}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}button,select,label.file{background:#282e30;color:#eee;border:1px solid #4b5254;border-radius:4px;padding:9px 12px;font:inherit;cursor:pointer}button.primary{background:#e6d4a9;color:#171a1b;border-color:#e6d4a9}button:disabled{opacity:.4;cursor:default}input[type=file]{display:none}aside{background:#1d2123;padding:18px;border:1px solid #383e40}h2{font-size:14px;letter-spacing:.06em;margin:0 0 12px}p{line-height:1.65}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:120px;background:#101315}#status{min-height:24px}#parts{max-height:180px;overflow:auto;font-size:12px}.part{display:flex;justify-content:space-between;padding:5px;border-bottom:1px solid #363b3d}.part button{padding:2px 6px}hr{border:0;border-top:1px solid #393e40;margin:18px 0} .badge{font-size:11px;color:#d5bd87;letter-spacing:.1em} @media(max-width:800px){main{grid-template-columns:1fr}.stage canvas{height:auto;max-width:100%}}#groups{max-height:220px;overflow:auto;font-size:12px;color:#b9bfbd}#groups div{padding:6px 0;border-bottom:1px solid #393e40}#prompts{width:100%;padding:9px;border:1px solid #495052;background:#151a1c;color:#eee;border-radius:4px}#samples{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}#samples button{font-size:11px;padding:5px}#parts select{max-width:110px;font-size:11px;padding:2px}.part{gap:5px;align-items:center}.part span{overflow-wrap:anywhere}body.art main{display:block;max-width:1100px}body.art aside,body.art #score{display:none}body.art .stage canvas{width:min(100%,calc(78vh * var(--image-ratio,.825)),calc(780px * var(--image-ratio,.825)));height:auto} .stage{overflow:hidden}button:hover{border-color:#dfc892}.assist{margin:14px 0;padding:12px;border:1px solid #46514e;background:#192523}.assist h3{font-size:13px;margin:0;display:flex;justify-content:space-between}.assist p{font-size:12px;margin:7px 0}.assist input[type=range]{width:110px;accent-color:#cbb98c}.stage{border-radius:6px}header{position:relative;top:0;background:#141719;z-index:2}aside{border-radius:6px}body.art header{position:static} #credit{display:block;margin:8px 0}#credit[hidden]{display:none}#tracks button{font-size:11px;padding:5px}#parts .part{flex-wrap:wrap}#parts .part span{flex:1 0 100%}body.art #seek{width:65%}aside{max-height:calc(100vh - 140px);overflow:auto}body.art aside{max-height:none}@media(max-width:800px){aside{max-height:none}} .part-score{max-height:220px;overflow:auto}.part-score #score{height:auto;display:block}body.art .part-score{display:none}
+#status{display:flex;align-items:center;gap:9px;margin:6px 0 12px}
+#generationSpinner{width:16px;height:16px;flex:none;border:2px solid #555047;border-top-color:#e6d4a9;border-radius:50%;animation:generation-spin .8s linear infinite}
+#generationSpinner[hidden]{display:none}
+@keyframes generation-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#generationSpinner{animation:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262920'/%3E%3Cpath stroke='%23fff8eb' stroke-linecap='round' stroke-width='2' d='M4 13v6M8 9v14M12 6v20M16 4v24M20 6v20M24 9v14M28 13v6'/%3E%3C/svg%3E">
+<link href="interface.css?v=0.9.12" rel="stylesheet">
+<body>
+<header id="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>BuildingScore</div>
+  <nav id="edition" aria-label="选择界面">
+
+<button id="listenMode" aria-pressed="false">普通版</button>
+
+<button id="proMode" aria-pressed="true">专业版</button>
+  </nav>
+
+  <button id="newPhoto" type="button" aria-labelledby="uploadLabel" aria-describedby="uploadPurpose">
+    <span class="addPhoto" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 4H5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-7M3 17l5-5 4 4 3-3 5 5M19 2v6m-3-3h6"/>
+        <circle cx="11.5" cy="9" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <span class="uploadCopy"><strong id="uploadLabel">上传建筑照片</strong><span id="uploadPurpose">实时生成音乐可视化</span></span>
+    <svg class="facadeWave" aria-hidden="true" viewBox="0 0 104 46" width="104" height="46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 40h46M4 37h39M3 15h41L23.5 4zM5 18h37M7 34V21m4 0v13m5 0V21m4 0v13m6 0V21m4 0v13m5 0V21m4 0v13" stroke-width="1.5"/>
+      <path d="M46 23v5m5-9v13m5-17v21m5-25v29m5-34v39m5-31v22m5-17v13m5-10v7m5-13v19m5-24v28m5-20v13m5-9v5" stroke-width="2.3"/>
+    </svg>
+  </button>
+</header>
+<main id="listeningRoom" hidden>
+  <section class="performance">
+    <div class="photoFrame" id="photoFrame">
+      <canvas id="portraitTone" width="36" height="36" aria-hidden="true"></canvas>
+      <div id="listenHome"></div>
+      <div id="scan" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="scanStage">正在读取照片…</span></div>
+      <button class="glass" id="fullView" aria-label="全屏观看" title="全屏观看" data-icon="expand"></button>
+      <a id="photoSource" rel="noopener" target="_blank">照片来源</a>
+    </div>
+    <div id="player">
+      <div class="identity">
+        <div class="placeLine"><span id="location"></span><span id="architecture" hidden></span></div>
+        <div class="titleRow"><h1 id="workTitle"></h1><button id="renameWork" type="button" class="pencil" aria-label="修改作品名称" title="修改作品名称" data-icon="edit"></button></div>
+        <div id="subTitle"></div>
+      </div>
+      <div id="orchestra">
+        <div class="soundHeading"><label for="instrumentation">配器风格</label><span id="styleVoices"></span></div>
+        <div class="styleControls">
+          <div class="soundField">
+            <select id="instrumentation" disabled aria-describedby="styleVoices"></select>
+            <span class="angle" aria-hidden="true"></span>
+          </div>
+          <button id="listenCompare" disabled type="button" aria-haspopup="dialog" aria-controls="soundChooser">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+              <path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/>
+            </svg>对比试听
+          </button>
+        </div>
+        <div id="styleMatch" class="styleMatch" hidden><span role="status"></span><button id="restoreStyle" type="button" hidden></button></div>
+      </div>
+      <div class="wavePanel">
+        <div class="waveSeek">
+          <canvas width="840" height="108" id="wave" aria-hidden="true"></canvas>
+          <input type="range" id="listenSeek" disabled min="0" max="57.6" step="0.01" value="0" aria-label="演奏位置">
+        </div>
+        <div class="times"><time id="elapsed">0:00</time><span id="count"></span><time id="total">0:58</time></div>
+      </div>
+      <div class="playerControls">
+        <button id="quiet" data-icon="volume" title="静音" aria-label="静音"></button>
+        <button id="prev" data-icon="prev" title="上一首" aria-label="上一首"></button>
+        <button id="perform" disabled data-icon="play" class="strong" title="播放" aria-label="播放"></button>
+        <button id="next" data-icon="next" title="下一首" aria-label="下一首"></button>
+        <button id="share" disabled data-icon="share" title="分享作品" aria-label="分享作品"></button>
+      </div>
+      <div id="listenStatus" role="status"></div>
+    </div>
+  </section>
+  <details id="listenPosition" hidden>
+    <summary>
+      <span class="positionCopy">
+        <span class="positionHeading"><strong>播放位置</strong><span id="positionTime"></span></span>
+        <span id="positionHint">查看每个构件的乐器和入场时间</span>
+      </span>
+      <span class="partPreview" aria-hidden="true">
+        <canvas id="partPreview" width="1600" height="124"></canvas>
+        <i id="partCursor"></i>
+      </span>
+      <span class="togglePill"><span id="toggleParts">展开分谱</span><i class="angle" aria-hidden="true"></i></span>
+    </summary>
+    <div id="listenTimeline">
+      <div class="ruler"><span>构件与乐器</span><div id="rulerMarks"></div></div>
+      <div class="ruler"><span id="voiceCount"></span>
+        <input type="range" id="positionRange" step="0.01" min="0" value="0" max="57.6" aria-label="调整播放位置"></div>
+      <div id="listenTracks" tabindex="0" aria-label="演奏构件分谱"><div id="trackRows"></div></div>
+    </div>
+  </details>
+  <section class="collection">
+    <div class="shelfHead"><h2>建筑曲库 <span id="libraryCount" aria-live="polite"></span></h2>
+      <label class="searchPieces"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="findPiece" type="search" placeholder="搜索建筑、地点或风格" aria-label="搜索建筑、地点或风格" autocomplete="off">
+      </label>
+      <div><button id="galleryToggle" aria-expanded="false" aria-controls="shelf">平铺查看</button>
+      <button id="backShelf" aria-label="向前浏览" data-icon="left"></button>
+      <button id="nextShelf" aria-label="向后浏览" data-icon="right"></button></div>
+    </div>
+    <div class="placeTools">
+      <nav id="regions" aria-label="按大洲浏览，中国另设快捷入口"></nav>
+      <select id="province" aria-label="按中国省级地区筛选" hidden><option value="">全部省级地区</option></select>
+    </div>
+    <p id="emptyShelf" hidden>当前范围没有匹配的建筑。<button id="resetShelf">查看全部建筑</button></p>
+    <div id="shelf"></div>
+  </section>
+</main>
+<div id="dropTarget" hidden>松开上传建筑照片，生成音乐可视化</div>
+<main id="workspace"><section id="studio"><div id="stageHome"><div class="stage"><canvas id="view" width="302" height="366"></canvas></div></div>
+<div class="controls" id="transport"><span id="act" class="muted">准备演奏</span><button class="primary" id="play">▶ 播放</button>
+<button id="stop">■ 停止</button><span id="time">00.0 / 57.6 s</span>
+<label><input id="outline" type="checkbox"> 辅助轮廓</label>
+<label><input id="relations" type="checkbox"> 结构关系</label>
+<label><input id="continuousVisual" type="checkbox" checked> 演奏线条</label>
+<label><input id="silentPreview" type="checkbox"> 静音试看</label>
+<label><input id="camera" type="checkbox"> 乐句运镜</label>
+<button id="uploadPhoto" type="button">上传建筑照片</button><input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp" aria-label="上传建筑照片">
+<button id="analyze" type="button" hidden>重新识别</button>
+<button id="demoPlay">播放天坛演示</button>
+<button id="artMode">沉浸模式</button>
+<button id="studioShare" disabled>分享作品</button></div>
+<p id="status" class="muted" role="status"><span id="generationSpinner" aria-hidden="true" hidden></span><span id="statusText"></span></p>
+<label>播放位置 <input id="seek" aria-label="播放位置" type="range" min="0" max="57.6" step="0.01" value="0" style="width:75%"></label><div class="part-score" aria-label="按进入顺序排列的构件分谱"><canvas id="score" width="900" height="120"></canvas></div>
+<p id="scoreCaption" class="muted" style="font-size:12px">分谱每行对应一个构件，按入场顺序排列。重叠的音符由多个构件合奏。自载音源覆盖对应声部。</p><div id="visualTools">
+
+<label>线宽 <input type="range" min="50" max="220" value="100" step="5" id="strokeWidth"><output for="strokeWidth">100%</output></label>
+
+<label>不透明度 <input type="range" min="15" max="100" value="100" step="5" id="ink"><output for="ink">100%</output></label>
+
+<label>推镜幅度 <input type="range" min="0" max="100" step="5" value="100" id="zoomAmount"><output for="zoomAmount">100%</output></label>
+
+<label>标注 <select id="annotations"><option value="all">构件、乐器与职能</option><option value="names">构件与乐器</option><option value="instrument">乐器与职能</option><option value="none">隐藏标注</option></select></label>
+</div>
+</section>
+<aside>
+<div class="studioName"><span>作品名称</span><button type="button" id="renameStudio" title="修改作品名称"><strong id="studioTitle"></strong><span data-icon="edit" aria-hidden="true"></span></button></div>
+<hr>
+<h2>建筑输入</h2>
+<div class="controls"><label class="file">导入构件 JSON<input id="data" type="file" accept=".json"></label>
+<button id="demo">天坛实景</button></div><select id="building" aria-label="真实建筑样本" style="width:100%"><option value="">选择授权实景照片</option></select><a id="credit" hidden target="_blank" rel="noopener" style="color:#d5bd87">照片来源与许可</a>
+<small id="source">天坛实景 · SAM 3 MLX 真实分割，尚未人工复核。</small>
+<hr>
+<h2>配器风格</h2>
+<div class="studioStyle"><select id="style" aria-label="配器风格"></select><button id="compareStyles" disabled type="button" aria-haspopup="dialog" aria-controls="soundChooser">对比试听</button></div>
+<small id="studioStyleInfo"></small>
+<div id="studioMatch" class="styleMatch" hidden><span role="status"></span><button id="restoreStudioStyle" type="button" hidden></button></div>
+<div class="duet">
+
+<label>速度 · BPM <input id="bpm" type="number" min="96" max="115" value="100"></label>
+
+<label>节奏密度 <select id="density"><option value=".72">舒展</option><option value="1" selected>标准</option><option value="1.35">密集</option></select></label>
+  </div>
+
+<small>按构件角色试听</small><div id="tracks" class="controls"></div>
+<label><input id="lockScale" type="checkbox"> 固定音阶与节奏（仅比较音色）</label><p>
+<label><input id="structureMode" type="checkbox" checked> 沿建筑展开合奏</label></p><div id="samples"></div>
+<small>可为各声部加载单音 WAV/MP3，默认根音 MIDI 60（C4）；仅当前会话使用。</small>
+<small><span id="audioStatus">构件类型驱动合成音色；可用上方按钮为声部加载实录音源。</span></small>
+<hr><div id="inspector">
+
+<h2>构件配器</h2>
+  <select id="focusPart" aria-label="当前构件"></select>
+  <div class="duet">
+
+<label>乐器音色<select id="partVoice"></select></label>
+
+<label>演奏职能<select id="partDuty"><option value="">自动分配</option></select></label>
+
+<label>音区<select id="partRange"><option value="">自动音区</option><option>低音</option><option>中音</option><option>高音</option></select></label>
+
+<label>音量 <output for="partLevel">100%</output><input id="partLevel" type="range" min="0" max="150" step="5" value="100"></label>
+  </div>
+
+<p id="partInfo" class="muted"></p>
+
+<div class="controls">
+<button id="seekPart">定位首音</button>
+<button id="resetPart">恢复自动</button></div>
+</div>
+
+<hr>
+<h2>构件编辑</h2><select id="role"><option value="melody">旋律 / 曲线</option><option value="pulse">节奏 / 重复</option><option value="bass">低音 / 基座</option><option value="detail">装饰 / 细节</option></select>
+<div class="controls">
+<button id="draw">开始标注</button>
+<button id="save">完成多边形</button>
+<button id="cancel">取消</button></div>
+<small>手工标注：依次点击至少 3 个顶点。</small>
+<div class="assist"><h3>图像辅助分割 <span class="badge">LOCAL CV</span></h3><p class="muted">在建筑照片上点击两个角限定区域，再点击构件内部。依据像素颜色生成候选掩膜，确认后转成构件轮廓。</p>
+<button id="seedStart">框选 + 点击分割</button>
+<div class="controls"><label for="tolerance">颜色容差 <span id="tolValue">45</span></label><input id="tolerance" type="range" min="10" max="180" value="45"></div>
+<div class="controls">
+<button id="seedAccept" disabled>确认构件</button>
+<button id="seedCancel">取消候选</button></div>
+<small id="seedStatus">未开始 · 非 AI 语义识别</small></div>
+<button id="undo" disabled>撤销构件修改</button><div id="parts"></div>
+<div class="controls">
+<button id="export">导出构件</button>
+<button id="events">导出乐谱事件</button></div>
+<p id="metrics" class="muted"></p><div id="groups"></div>
+<button id="graph">导出结构图</button>
+<hr>
+<h2>AI 构件识别</h2><p class="muted">上传后自动识别。需要调整结果时，可用以下构件词和置信度重新分割。</p>
+<label>模型置信度阈值 <input id="threshold" type="number" min="0.05" max="0.95" step="0.05" value="0.5" style="width:65px"></label><input id="prompts" type="text" value="roof, stone balustrade, column, door, window, staircase, beam, bracket" aria-label="分割提示词">
+<div class="controls">
+<button id="segment">按提示词重新分割</button></div>
+<small id="aiStatus">尚未连接模型。</small></aside></main>
+
+<footer id="revertBar"><span>BuildingScore 0.9.12</span><a id="classicSite" target="_blank" rel="noopener" href="https://github.com/furong1229/BuildingScore">项目源码 ↗</a></footer>
+<dialog id="soundChooser" aria-labelledby="chooseTitle" aria-describedby="chooseTip">
+  <div class="chooseTop">
+    <div><h2 id="chooseTitle">对比试听</h2><p id="chooseTip"></p></div>
+    <button id="cancelSound" aria-label="取消并关闭" type="button">×</button>
+  </div>
+  <div id="presetList" role="radiogroup" aria-label="配器方案"></div>
+  <div class="chooseFoot">
+    <div class="compareStatus"><span id="comparisonStatus" role="status"></span><small id="sourceKind"></small></div>
+    <button id="useSound" type="button">应用配器</button>
+  </div>
+</dialog>
+<dialog id="renameDialog" aria-labelledby="renameHeading">
+  <form id="titleForm">
+    <h2 id="renameHeading">修改作品名称</h2>
+    <div class="titleField"><input id="titleInput" type="text" maxlength="32" aria-label="作品名称" autocomplete="off" required><output id="titleLength" for="titleInput"></output></div>
+    <div class="nameActions"><button type="button" id="restoreTitle">恢复默认</button>
+      <button type="button" id="cancelRename">取消</button><button id="saveName" type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog id="release" aria-labelledby="releaseTitle">
+  <div class="releaseHead"><h2 id="releaseTitle">分享这场演奏</h2><button id="closeRelease" aria-label="关闭">×</button></div>
+  <div id="prepare">
+    <div class="printStage">
+      <div class="mockFrame">
+        <canvas id="mockup" aria-label="高光短片画面预览"></canvas>
+        <div id="photoBounds" aria-hidden="true" hidden>
+          <i data-edge="n"></i><i data-edge="e"></i><i data-edge="s"></i><i data-edge="w"></i>
+          <i data-edge="nw"></i><i data-edge="ne"></i><i data-edge="se"></i><i data-edge="sw"></i>
+        </div>
+      </div>
+      <div class="previewStrip">
+        <button type="button" id="previewAction" aria-label="暂停预览" title="暂停预览">Ⅱ</button>
+        <progress id="clipProgress" max="1" value="0"></progress>
+        <span id="workInfo"></span>
+      </div>
+      <div id="photoSizing" hidden>
+        <label for="photoSize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l16 16M15 4h5v5M4 15v5h5"/></svg>
+          拖动照片边缘缩放
+        </label>
+        <input id="photoSize" type="range" min="40" max="100" step="1" value="100" aria-label="照片在分享画面中的大小">
+        <output for="photoSize" id="photoPercent">100%</output>
+        <button id="resetPhotoSize" type="button" aria-label="恢复模板默认照片大小">复原</button>
+      </div>
+      <div class="framingTools">
+        <button id="editCrop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>裁剪画面</button>
+        <span id="framingStatus"></span>
+        <button type="button" id="uncrop" hidden>恢复全图</button>
+      </div>
+    </div>
+    <div class="printSettings">
+      <label for="releaseName" class="line">作品名称<span id="releaseLength"></span></label>
+      <input id="releaseName" maxlength="32" type="text" autocomplete="off">
+      <div class="line"><span id="templateLabel">分享模板</span><output id="templateName"></output></div>
+      <div id="covers" role="group" aria-labelledby="templateLabel"></div>
+      <div id="backgroundTools">
+        <div class="line">
+          <span id="typeLabel">标题字体</span>
+          <label class="typeSize" for="titleSize">字号<input type="range" id="titleSize" min="70" max="100" step="2" value="88"><output id="sizeText" for="titleSize">88%</output></label>
+        </div>
+        <div id="typeChoices" role="group" aria-labelledby="typeLabel"></div>
+        <small id="typeNote" role="status" hidden></small>
+        <div class="line"><span id="backgroundLabel">模板底色</span><output id="colorName"></output></div>
+        <div id="paperChoices" role="group" aria-label="背景效果"></div>
+        <div id="swatchRow" role="group" aria-labelledby="backgroundLabel">
+          <div id="swatches"></div>
+          <label id="mixColor">自选<input type="color" id="customColor" aria-label="自选模板底色"></label>
+        </div>
+      </div>
+      <div id="plainTools" hidden>
+        <label><input type="checkbox" id="showLines" checked>保留演奏动画</label>
+        <button id="savePhoto" type="button">只保存照片</button>
+      </div>
+      <div class="line"><span id="ratioLabel">分享画幅</span><output id="formatSize"></output></div>
+      <div id="formatChoices" role="group" aria-labelledby="ratioLabel"></div>
+      <label class="line" for="clipStart"><span id="clipLabel">高光片段</span><output id="clipTime"></output></label>
+      <input id="clipStart" type="range" min="0" step="0.1">
+      <p class="notice" id="publishInfo"></p>
+      <button id="publishWork" class="releasePrimary">录制并发布</button>
+    </div>
+  </div>
+  <div id="making" hidden>
+    <canvas id="recordingPreview" width="480" height="270"></canvas>
+    <progress id="recordingProgress" value="0" max="1"></progress>
+    <p id="makingStatus" role="status"></p>
+    <button id="stopRelease">取消</button>
+  </div>
+  <div id="released" hidden>
+    <div id="finishedTitle"></div><video id="clipPlayer" controls playsinline preload="metadata"></video>
+    <div class="downloadLinks"><a id="clipDownload">下载高光短片</a><a id="posterDownload">保存海报</a><a id="fullDownload">下载完整演奏</a></div>
+    <div id="publicLink"><canvas id="matrix"></canvas><div><p>扫码听完整演奏</p><a id="permalink" target="_blank" rel="noopener">打开作品页</a><button id="copyLink">复制链接</button><a id="qrDownload">保存二维码</a></div></div>
+  </div>
+  <p id="releaseError" role="alert" hidden></p>
+  <details id="historyPanel" hidden><summary>管理已发布的作品</summary><div id="historyList"></div></details>
+</dialog>
+<dialog id="cropDialog" aria-labelledby="cropTitle">
+  <div class="releaseHead"><h2 id="cropTitle">裁剪画面</h2><button id="cropCancel" aria-label="取消裁剪">×</button></div>
+  <div id="cropSurface">
+    <div id="cropPhoto">
+      <canvas id="cropSource"></canvas>
+      <div id="cropBox" tabindex="0" role="group" aria-label="选区，方向键移动，加减键缩放" aria-describedby="cropHelp">
+        <i data-grip="nw"></i><i data-grip="ne"></i><i data-grip="sw"></i><i data-grip="se"></i>
+      </div>
+    </div>
+  </div>
+  <div id="cropRatios" role="group" aria-label="照片裁剪比例"></div>
+  <div class="cropZoom"><label for="cropZoom">放大</label><input type="range" id="cropZoom" min="1" max="5" step=".01"><output for="cropZoom" id="zoomReadout"></output></div>
+  <p id="cropHelp">拖动选区取景，拖动四角调整范围。裁剪会同步到短片和完整演奏，原照片不变。</p>
+  <div class="cropFoot"><button type="button" id="cropReset">恢复全图</button><button type="button" id="cropApply">应用裁剪</button></div>
+</dialog>
+<script type="module" src="app.mjs?v=0.9.12"></script>
+</body></html>

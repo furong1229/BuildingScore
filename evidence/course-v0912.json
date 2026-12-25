@@ -1,0 +1,3325 @@
+{
+  "info": {
+    "pieces": 71,
+    "components": 2767,
+    "labelsChanged": 24273,
+    "pitchChanged": 0,
+    "basis": {
+      "atlas": 51,
+      "geometry": 18,
+      "fallback": 2
+    },
+    "styles": {
+      "china": 20,
+      "europe": 14,
+      "lofi": 7,
+      "modern": 7,
+      "ambient": 6,
+      "minimal": 5,
+      "guofeng": 2,
+      "jazz": 1,
+      "citypop": 6,
+      "india": 1,
+      "arab": 2
+    },
+    "T": 96,
+    "spb": 0.6
+  },
+  "summary": {
+    "geometry": {
+      "notes": {
+        "min": 5,
+        "median": 46,
+        "max": 600,
+        "sum": 5360
+      },
+      "used": {
+        "min": 4,
+        "median": 28,
+        "max": 160,
+        "sum": 2767
+      },
+      "coverage": {
+        "min": 5.566406,
+        "median": 57.617188,
+        "max": 100,
+        "sum": 4202.783207
+      },
+      "multi": {
+        "min": 1.5625,
+        "median": 26.5625,
+        "max": 99.902344,
+        "sum": 2376.708988
+      },
+      "mean": {
+        "min": 0.140625,
+        "median": 1.054688,
+        "max": 5.947021,
+        "sum": 98.01197
+      }
+    },
+    "noSupport": {
+      "notes": {
+        "min": 11,
+        "median": 312,
+        "max": 792,
+        "sum": 23137
+      },
+      "used": {
+        "min": 2,
+        "median": 26,
+        "max": 158,
+        "sum": 2625
+      },
+      "coverage": {
+        "min": 61.848958,
+        "median": 100,
+        "max": 100,
+        "sum": 6781.640624
+      },
+      "multi": {
+        "min": 9.375,
+        "median": 84.375,
+        "max": 89.973958,
+        "sum": 5151.953127
+      },
+      "mean": {
+        "min": 0.783854,
+        "median": 3.454427,
+        "max": 8.389323,
+        "sum": 260.662762
+      }
+    },
+    "ensemble": {
+      "notes": {
+        "min": 27,
+        "median": 328,
+        "max": 808,
+        "sum": 24273
+      },
+      "used": {
+        "min": 4,
+        "median": 28,
+        "max": 160,
+        "sum": 2767
+      },
+      "coverage": {
+        "min": 100,
+        "median": 100,
+        "max": 100,
+        "sum": 7100
+      },
+      "multi": {
+        "min": 98.697917,
+        "median": 99.479167,
+        "max": 99.479167,
+        "sum": 7040.364607
+      },
+      "mean": {
+        "min": 2.755208,
+        "median": 5.425781,
+        "max": 10.360677,
+        "sum": 400.628905
+      }
+    },
+    "recommended": {
+      "notes": {
+        "min": 35,
+        "median": 397,
+        "max": 1040,
+        "sum": 31650
+      },
+      "used": {
+        "min": 4,
+        "median": 28,
+        "max": 160,
+        "sum": 2767
+      },
+      "coverage": {
+        "min": 100,
+        "median": 100,
+        "max": 100,
+        "sum": 7100
+      },
+      "multi": {
+        "min": 81.820313,
+        "median": 98.697917,
+        "max": 99.479167,
+        "sum": 6976.578143
+      },
+      "mean": {
+        "min": 2.683568,
+        "median": 5.202878,
+        "max": 10.360677,
+        "sum": 377.158268
+      }
+    }
+  },
+  "spacing": [
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.42,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        24.3,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        18.225,
+        27.375,
+        36.45,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.44,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        25.2,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        19.35,
+        27.375,
+        36.45,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.46,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        26.55,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        20.55,
+        27.375,
+        36.45,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.48,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        27.45,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        21.675,
+        27.375,
+        36.45,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.5,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        28.8,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        22.8,
+        27.375,
+        36.45,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.51,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        29.25,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        23.1,
+        27.6,
+        36.6,
+        45.6
+      ]
+    },
+    {
+      "xs": [
+        0.1,
+        0.26,
+        0.52,
+        0.58,
+        0.74,
+        0.9
+      ],
+      "direct": [
+        5.85,
+        14.85,
+        30.15,
+        33.3,
+        42.75,
+        51.75
+      ],
+      "ensemble": [
+        0,
+        0.45,
+        23.325,
+        27.825,
+        36.675,
+        45.6
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "temple",
+      "name": "天坛·祈年殿",
+      "n": 40,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 57,
+        "used": 40,
+        "coverage": 75.976563,
+        "multi": 49.21875,
+        "mean": 1.490234
+      },
+      "noSupport": {
+        "notes": 392,
+        "used": 38,
+        "coverage": 96.484375,
+        "multi": 85.15625,
+        "mean": 4.735677
+      },
+      "ensemble": {
+        "notes": 408,
+        "used": 40,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.707031
+      },
+      "recommended": {
+        "notes": 408,
+        "used": 40,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.707031
+      },
+      "labelsChanged": 408,
+      "pitchChanged": 0,
+      "firstNotes": [
+        {
+          "id": "base-4_1",
+          "type": "staircase",
+          "s": 0,
+          "label": "笙 · 低音支撑",
+          "focus": "support"
+        },
+        {
+          "id": "detail-3_3",
+          "type": "stone balustrade",
+          "s": 0.45,
+          "label": "竹笛 · 低音持续和声",
+          "focus": "support"
+        },
+        {
+          "id": "detail-3_7",
+          "type": "stone balustrade",
+          "s": 2.025,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_4",
+          "type": "stone balustrade",
+          "s": 3,
+          "label": "编钟 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-7_2",
+          "type": "staircase",
+          "s": 3.975,
+          "label": "笙 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_3",
+          "type": "roof",
+          "s": 4.95,
+          "label": "竹笛 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_2",
+          "type": "roof",
+          "s": 6.45,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_3",
+          "type": "column",
+          "s": 7.425,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_10",
+          "type": "column",
+          "s": 8.4,
+          "label": "琵琶 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_6",
+          "type": "column",
+          "s": 9.375,
+          "label": "编钟 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_5",
+          "type": "stone balustrade",
+          "s": 10.575,
+          "label": "古筝 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_7",
+          "type": "column",
+          "s": 11.55,
+          "label": "编钟 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_11",
+          "type": "stone balustrade",
+          "s": 12.525,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_6",
+          "type": "stone balustrade",
+          "s": 13.5,
+          "label": "编钟 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-5_0",
+          "type": "door",
+          "s": 14.4,
+          "label": "笙 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_9",
+          "type": "column",
+          "s": 15.375,
+          "label": "琵琶 · 中音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-4_0",
+          "type": "staircase",
+          "s": 17.4,
+          "label": "笙 · 低音支撑",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_0",
+          "type": "stone balustrade",
+          "s": 18.375,
+          "label": "古筝 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-5_2",
+          "type": "door",
+          "s": 20.325,
+          "label": "笙 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_2",
+          "type": "column",
+          "s": 21.3,
+          "label": "竹笛 · 中音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_5",
+          "type": "roof",
+          "s": 22.275,
+          "label": "竹笛 · 中音主旋",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_0",
+          "type": "roof",
+          "s": 23.325,
+          "label": "琵琶 · 中音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_6",
+          "type": "roof",
+          "s": 24.75,
+          "label": "竹笛 · 高音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "focus-5_0",
+          "type": "finial",
+          "s": 25.875,
+          "label": "编钟 · 高音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-5_1",
+          "type": "door",
+          "s": 30.525,
+          "label": "琵琶 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_0",
+          "type": "column",
+          "s": 31.5,
+          "label": "编钟 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_5",
+          "type": "column",
+          "s": 32.475,
+          "label": "琵琶 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-4_2",
+          "type": "staircase",
+          "s": 33.45,
+          "label": "笙 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_12",
+          "type": "stone balustrade",
+          "s": 34.425,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_4",
+          "type": "column",
+          "s": 35.4,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_2",
+          "type": "stone balustrade",
+          "s": 36.375,
+          "label": "编钟 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_8",
+          "type": "column",
+          "s": 37.35,
+          "label": "编钟 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-4_1",
+          "type": "column",
+          "s": 38.325,
+          "label": "琵琶 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_10",
+          "type": "stone balustrade",
+          "s": 39.225,
+          "label": "古筝 · 低音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_4",
+          "type": "roof",
+          "s": 40.2,
+          "label": "编钟 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-0_1",
+          "type": "roof",
+          "s": 41.7,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "base-4_3",
+          "type": "staircase",
+          "s": 42.675,
+          "label": "笙 · 低音支撑",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_1",
+          "type": "stone balustrade",
+          "s": 43.65,
+          "label": "竹笛 · 低音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_9",
+          "type": "stone balustrade",
+          "s": 44.625,
+          "label": "编钟 · 低音节奏",
+          "focus": "foreground"
+        },
+        {
+          "id": "detail-3_8",
+          "type": "stone balustrade",
+          "s": 45.6,
+          "label": "古筝 · 低音对位",
+          "focus": "foreground"
+        }
+      ]
+    },
+    {
+      "id": "tsinghua",
+      "name": "清华大学二校门",
+      "n": 10,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 20,
+        "used": 10,
+        "coverage": 25.78125,
+        "multi": 3.125,
+        "mean": 0.304688
+      },
+      "noSupport": {
+        "notes": 79,
+        "used": 8,
+        "coverage": 91.796875,
+        "multi": 40.755208,
+        "mean": 1.542969
+      },
+      "ensemble": {
+        "notes": 95,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.514323
+      },
+      "recommended": {
+        "notes": 95,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.514323
+      },
+      "labelsChanged": 95,
+      "pitchChanged": 0,
+      "firstNotes": [
+        {
+          "id": "0_0",
+          "type": "arch",
+          "s": 0,
+          "label": "大提琴 · 低音支撑",
+          "focus": "support"
+        },
+        {
+          "id": "1_0",
+          "type": "column",
+          "s": 0.45,
+          "label": "管风琴 · 低音持续和声",
+          "focus": "support"
+        },
+        {
+          "id": "1_3",
+          "type": "column",
+          "s": 4.725,
+          "label": "大提琴 · 中音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "1_1",
+          "type": "column",
+          "s": 7.425,
+          "label": "竖琴 · 中音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "0_1",
+          "type": "arch",
+          "s": 11.7,
+          "label": "大提琴 · 高音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "1_2",
+          "type": "column",
+          "s": 23.025,
+          "label": "大提琴 · 低音持续和声",
+          "focus": "foreground"
+        },
+        {
+          "id": "6_1",
+          "type": "signboard",
+          "s": 32.025,
+          "label": "竖琴 · 高音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "1_4",
+          "type": "column",
+          "s": 38.325,
+          "label": "竖琴 · 中音对位",
+          "focus": "foreground"
+        },
+        {
+          "id": "1_5",
+          "type": "column",
+          "s": 41.025,
+          "label": "管风琴 · 中音应答",
+          "focus": "foreground"
+        },
+        {
+          "id": "0_2",
+          "type": "arch",
+          "s": 45.6,
+          "label": "竖琴 · 低音对位",
+          "focus": "foreground"
+        }
+      ]
+    },
+    {
+      "id": "suzhou",
+      "name": "拙政园·见山楼",
+      "n": 26,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 48,
+        "used": 26,
+        "coverage": 57.617188,
+        "multi": 35.571289,
+        "mean": 1.217773
+      },
+      "noSupport": {
+        "notes": 340,
+        "used": 24,
+        "coverage": 100,
+        "multi": 79.036458,
+        "mean": 3.324219
+      },
+      "ensemble": {
+        "notes": 356,
+        "used": 26,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.295573
+      },
+      "recommended": {
+        "notes": 356,
+        "used": 26,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.295573
+      },
+      "labelsChanged": 356,
+      "pitchChanged": 0
+    },
+    {
+      "id": "tulou",
+      "name": "福建土楼",
+      "n": 49,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 59,
+        "used": 49,
+        "coverage": 69.189453,
+        "multi": 43.847656,
+        "mean": 1.406738
+      },
+      "noSupport": {
+        "notes": 336,
+        "used": 47,
+        "coverage": 98.828125,
+        "multi": 88.28125,
+        "mean": 5.316406
+      },
+      "ensemble": {
+        "notes": 352,
+        "used": 49,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.28776
+      },
+      "recommended": {
+        "notes": 857,
+        "used": 49,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.092773
+      },
+      "labelsChanged": 352,
+      "pitchChanged": 0
+    },
+    {
+      "id": "eiffel",
+      "name": "埃菲尔铁塔",
+      "n": 8,
+      "basis": "atlas",
+      "style": "modern",
+      "geometry": {
+        "notes": 19,
+        "used": 8,
+        "coverage": 25.78125,
+        "multi": 10.15625,
+        "mean": 0.476563
+      },
+      "noSupport": {
+        "notes": 78,
+        "used": 6,
+        "coverage": 92.317708,
+        "multi": 31.119792,
+        "mean": 1.585938
+      },
+      "ensemble": {
+        "notes": 94,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.557292
+      },
+      "recommended": {
+        "notes": 94,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.557292
+      },
+      "labelsChanged": 94,
+      "pitchChanged": 0
+    },
+    {
+      "id": "sydney",
+      "name": "悉尼歌剧院",
+      "n": 9,
+      "basis": "atlas",
+      "style": "ambient",
+      "geometry": {
+        "notes": 14,
+        "used": 9,
+        "coverage": 49.21875,
+        "multi": 2.34375,
+        "mean": 0.515625
+      },
+      "noSupport": {
+        "notes": 145,
+        "used": 7,
+        "coverage": 100,
+        "multi": 41.796875,
+        "mean": 1.636719
+      },
+      "ensemble": {
+        "notes": 161,
+        "used": 9,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 3.608073
+      },
+      "recommended": {
+        "notes": 133,
+        "used": 9,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 3.608073
+      },
+      "labelsChanged": 161,
+      "pitchChanged": 0
+    },
+    {
+      "id": "giza",
+      "name": "吉萨金字塔群",
+      "n": 8,
+      "basis": "fallback",
+      "style": "modern",
+      "geometry": {
+        "notes": 65,
+        "used": 8,
+        "coverage": 69.53125,
+        "multi": 31.25,
+        "mean": 1.101563
+      },
+      "noSupport": {
+        "notes": 124,
+        "used": 6,
+        "coverage": 77.994792,
+        "multi": 28.90625,
+        "mean": 1.417969
+      },
+      "ensemble": {
+        "notes": 140,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.389323
+      },
+      "recommended": {
+        "notes": 140,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.389323
+      },
+      "labelsChanged": 140,
+      "pitchChanged": 0
+    },
+    {
+      "id": "golden",
+      "name": "金门大桥",
+      "n": 5,
+      "basis": "atlas",
+      "style": "modern",
+      "geometry": {
+        "notes": 5,
+        "used": 5,
+        "coverage": 31.25,
+        "multi": 1.5625,
+        "mean": 0.328125
+      },
+      "noSupport": {
+        "notes": 19,
+        "used": 3,
+        "coverage": 61.848958,
+        "multi": 18.75,
+        "mean": 0.886719
+      },
+      "ensemble": {
+        "notes": 35,
+        "used": 5,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 2.858073
+      },
+      "recommended": {
+        "notes": 35,
+        "used": 5,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 2.858073
+      },
+      "labelsChanged": 35,
+      "pitchChanged": 0
+    },
+    {
+      "id": "brasilia",
+      "name": "巴西利亚大教堂",
+      "n": 17,
+      "basis": "atlas",
+      "style": "modern",
+      "geometry": {
+        "notes": 17,
+        "used": 17,
+        "coverage": 52.734375,
+        "multi": 15.625,
+        "mean": 0.78125
+      },
+      "noSupport": {
+        "notes": 218,
+        "used": 15,
+        "coverage": 100,
+        "multi": 70.572917,
+        "mean": 2.342448
+      },
+      "ensemble": {
+        "notes": 234,
+        "used": 17,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.313802
+      },
+      "recommended": {
+        "notes": 234,
+        "used": 17,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.313802
+      },
+      "labelsChanged": 234,
+      "pitchChanged": 0
+    },
+    {
+      "id": "pole",
+      "name": "阿蒙森－斯科特南极站",
+      "n": 21,
+      "basis": "atlas",
+      "style": "modern",
+      "geometry": {
+        "notes": 46,
+        "used": 21,
+        "coverage": 54.6875,
+        "multi": 39.0625,
+        "mean": 1.054688
+      },
+      "noSupport": {
+        "notes": 241,
+        "used": 19,
+        "coverage": 100,
+        "multi": 73.307292,
+        "mean": 2.5
+      },
+      "ensemble": {
+        "notes": 257,
+        "used": 21,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.471354
+      },
+      "recommended": {
+        "notes": 257,
+        "used": 21,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.471354
+      },
+      "labelsChanged": 257,
+      "pitchChanged": 0
+    },
+    {
+      "id": "wuhan",
+      "name": "黄鹤楼",
+      "n": 90,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 141,
+        "used": 90,
+        "coverage": 71.240234,
+        "multi": 48.779297,
+        "mean": 2.519531
+      },
+      "noSupport": {
+        "notes": 532,
+        "used": 88,
+        "coverage": 100,
+        "multi": 88.932292,
+        "mean": 6.03776
+      },
+      "ensemble": {
+        "notes": 548,
+        "used": 90,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.009115
+      },
+      "recommended": {
+        "notes": 548,
+        "used": 90,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.009115
+      },
+      "labelsChanged": 548,
+      "pitchChanged": 0
+    },
+    {
+      "id": "leifeng",
+      "name": "雷峰塔",
+      "n": 28,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 60,
+        "used": 28,
+        "coverage": 24.560547,
+        "multi": 10.791016,
+        "mean": 0.458984
+      },
+      "noSupport": {
+        "notes": 251,
+        "used": 26,
+        "coverage": 100,
+        "multi": 87.890625,
+        "mean": 3.454427
+      },
+      "ensemble": {
+        "notes": 267,
+        "used": 28,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.425781
+      },
+      "recommended": {
+        "notes": 267,
+        "used": 28,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.425781
+      },
+      "labelsChanged": 267,
+      "pitchChanged": 0
+    },
+    {
+      "id": "canton",
+      "name": "陈家祠",
+      "n": 19,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 32,
+        "used": 19,
+        "coverage": 69.53125,
+        "multi": 22.65625,
+        "mean": 0.929688
+      },
+      "noSupport": {
+        "notes": 198,
+        "used": 17,
+        "coverage": 100,
+        "multi": 67.578125,
+        "mean": 2.382813
+      },
+      "ensemble": {
+        "notes": 214,
+        "used": 19,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.354167
+      },
+      "recommended": {
+        "notes": 214,
+        "used": 19,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.354167
+      },
+      "labelsChanged": 214,
+      "pitchChanged": 0
+    },
+    {
+      "id": "djenne",
+      "name": "杰内大清真寺",
+      "n": 8,
+      "basis": "fallback",
+      "style": "modern",
+      "geometry": {
+        "notes": 8,
+        "used": 8,
+        "coverage": 50,
+        "multi": 3.125,
+        "mean": 0.53125
+      },
+      "noSupport": {
+        "notes": 99,
+        "used": 6,
+        "coverage": 64.84375,
+        "multi": 29.947917,
+        "mean": 1.445313
+      },
+      "ensemble": {
+        "notes": 115,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.416667
+      },
+      "recommended": {
+        "notes": 115,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.416667
+      },
+      "labelsChanged": 115,
+      "pitchChanged": 0
+    },
+    {
+      "id": "bigben",
+      "name": "大本钟·伊丽莎白塔",
+      "n": 52,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 74,
+        "used": 52,
+        "coverage": 39.257813,
+        "multi": 24.755859,
+        "mean": 0.972656
+      },
+      "noSupport": {
+        "notes": 583,
+        "used": 50,
+        "coverage": 100,
+        "multi": 88.28125,
+        "mean": 5.283854
+      },
+      "ensemble": {
+        "notes": 599,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.255208
+      },
+      "recommended": {
+        "notes": 599,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.255208
+      },
+      "labelsChanged": 599,
+      "pitchChanged": 0
+    },
+    {
+      "id": "chichen",
+      "name": "库库尔坎神庙",
+      "n": 4,
+      "basis": "geometry",
+      "style": "minimal",
+      "geometry": {
+        "notes": 10,
+        "used": 4,
+        "coverage": 82.8125,
+        "multi": 17.96875,
+        "mean": 1.007813
+      },
+      "noSupport": {
+        "notes": 11,
+        "used": 2,
+        "coverage": 69.010417,
+        "multi": 9.375,
+        "mean": 0.783854
+      },
+      "ensemble": {
+        "notes": 27,
+        "used": 4,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 2.755208
+      },
+      "recommended": {
+        "notes": 313,
+        "used": 4,
+        "coverage": 100,
+        "multi": 96.455729,
+        "mean": 2.683568
+      },
+      "labelsChanged": 27,
+      "pitchChanged": 0
+    },
+    {
+      "id": "osaka",
+      "name": "大阪城天守阁",
+      "n": 62,
+      "basis": "geometry",
+      "style": "guofeng",
+      "geometry": {
+        "notes": 155,
+        "used": 62,
+        "coverage": 94.091797,
+        "multi": 92.480469,
+        "mean": 5.947021
+      },
+      "noSupport": {
+        "notes": 395,
+        "used": 60,
+        "coverage": 100,
+        "multi": 89.84375,
+        "mean": 5.393229
+      },
+      "ensemble": {
+        "notes": 411,
+        "used": 62,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.364583
+      },
+      "recommended": {
+        "notes": 952,
+        "used": 62,
+        "coverage": 100,
+        "multi": 99.264323,
+        "mean": 6.571094
+      },
+      "labelsChanged": 411,
+      "pitchChanged": 0
+    },
+    {
+      "id": "colosseum",
+      "name": "罗马斗兽场",
+      "n": 74,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 236,
+        "used": 74,
+        "coverage": 69.238281,
+        "multi": 37.890625,
+        "mean": 1.244141
+      },
+      "noSupport": {
+        "notes": 381,
+        "used": 72,
+        "coverage": 98.177083,
+        "multi": 86.979167,
+        "mean": 5.699219
+      },
+      "ensemble": {
+        "notes": 397,
+        "used": 74,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.670573
+      },
+      "recommended": {
+        "notes": 397,
+        "used": 74,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.670573
+      },
+      "labelsChanged": 397,
+      "pitchChanged": 0
+    },
+    {
+      "id": "chrysler",
+      "name": "克莱斯勒大厦",
+      "n": 92,
+      "basis": "atlas",
+      "style": "jazz",
+      "geometry": {
+        "notes": 92,
+        "used": 92,
+        "coverage": 29.199219,
+        "multi": 24.755859,
+        "mean": 1.557617
+      },
+      "noSupport": {
+        "notes": 655,
+        "used": 90,
+        "coverage": 100,
+        "multi": 88.802083,
+        "mean": 5.722656
+      },
+      "ensemble": {
+        "notes": 671,
+        "used": 92,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.69401
+      },
+      "recommended": {
+        "notes": 963,
+        "used": 92,
+        "coverage": 100,
+        "multi": 98.190104,
+        "mean": 6.055026
+      },
+      "labelsChanged": 671,
+      "pitchChanged": 0
+    },
+    {
+      "id": "harbin",
+      "name": "圣索菲亚教堂",
+      "n": 102,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 234,
+        "used": 102,
+        "coverage": 67.382813,
+        "multi": 43.652344,
+        "mean": 1.620117
+      },
+      "noSupport": {
+        "notes": 588,
+        "used": 100,
+        "coverage": 100,
+        "multi": 89.973958,
+        "mean": 6.205729
+      },
+      "ensemble": {
+        "notes": 604,
+        "used": 102,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.177083
+      },
+      "recommended": {
+        "notes": 604,
+        "used": 102,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.177083
+      },
+      "labelsChanged": 604,
+      "pitchChanged": 0
+    },
+    {
+      "id": "yingxian",
+      "name": "应县木塔",
+      "n": 51,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 122,
+        "used": 51,
+        "coverage": 69.921875,
+        "multi": 36.328125,
+        "mean": 1.640625
+      },
+      "noSupport": {
+        "notes": 496,
+        "used": 49,
+        "coverage": 100,
+        "multi": 87.890625,
+        "mean": 5.002604
+      },
+      "ensemble": {
+        "notes": 512,
+        "used": 51,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.973958
+      },
+      "recommended": {
+        "notes": 512,
+        "used": 51,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.973958
+      },
+      "labelsChanged": 512,
+      "pitchChanged": 0
+    },
+    {
+      "id": "hongcun",
+      "name": "宏村民居",
+      "n": 53,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 189,
+        "used": 53,
+        "coverage": 73.779297,
+        "multi": 39.648438,
+        "mean": 1.306641
+      },
+      "noSupport": {
+        "notes": 575,
+        "used": 51,
+        "coverage": 100,
+        "multi": 89.453125,
+        "mean": 5.588542
+      },
+      "ensemble": {
+        "notes": 591,
+        "used": 53,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.559896
+      },
+      "recommended": {
+        "notes": 591,
+        "used": 53,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.559896
+      },
+      "labelsChanged": 591,
+      "pitchChanged": 0
+    },
+    {
+      "id": "yaodong",
+      "name": "洛阳窑院",
+      "n": 20,
+      "basis": "geometry",
+      "style": "ambient",
+      "geometry": {
+        "notes": 52,
+        "used": 20,
+        "coverage": 86.181641,
+        "multi": 69.189453,
+        "mean": 2.833984
+      },
+      "noSupport": {
+        "notes": 137,
+        "used": 18,
+        "coverage": 100,
+        "multi": 74.869792,
+        "mean": 2.611979
+      },
+      "ensemble": {
+        "notes": 153,
+        "used": 20,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.583333
+      },
+      "recommended": {
+        "notes": 183,
+        "used": 20,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.583333
+      },
+      "labelsChanged": 153,
+      "pitchChanged": 0
+    },
+    {
+      "id": "lotus",
+      "name": "拙政园·临水亭阁",
+      "n": 23,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 23,
+        "used": 23,
+        "coverage": 28.90625,
+        "multi": 15.625,
+        "mean": 0.539063
+      },
+      "noSupport": {
+        "notes": 209,
+        "used": 21,
+        "coverage": 100,
+        "multi": 79.6875,
+        "mean": 2.841146
+      },
+      "ensemble": {
+        "notes": 225,
+        "used": 23,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.8125
+      },
+      "recommended": {
+        "notes": 225,
+        "used": 23,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.8125
+      },
+      "labelsChanged": 225,
+      "pitchChanged": 0
+    },
+    {
+      "id": "batllo",
+      "name": "巴特罗之家",
+      "n": 42,
+      "basis": "geometry",
+      "style": "citypop",
+      "geometry": {
+        "notes": 43,
+        "used": 42,
+        "coverage": 88.964844,
+        "multi": 53.833008,
+        "mean": 2.354736
+      },
+      "noSupport": {
+        "notes": 368,
+        "used": 40,
+        "coverage": 100,
+        "multi": 84.635417,
+        "mean": 4.778646
+      },
+      "ensemble": {
+        "notes": 384,
+        "used": 42,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.75
+      },
+      "recommended": {
+        "notes": 908,
+        "used": 42,
+        "coverage": 100,
+        "multi": 94.561198,
+        "mean": 5.202878
+      },
+      "labelsChanged": 384,
+      "pitchChanged": 0
+    },
+    {
+      "id": "taos",
+      "name": "陶斯普韦布洛",
+      "n": 31,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 31,
+        "used": 31,
+        "coverage": 39.0625,
+        "multi": 4.6875,
+        "mean": 0.445313
+      },
+      "noSupport": {
+        "notes": 330,
+        "used": 29,
+        "coverage": 100,
+        "multi": 86.197917,
+        "mean": 3.690104
+      },
+      "ensemble": {
+        "notes": 346,
+        "used": 31,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.661458
+      },
+      "recommended": {
+        "notes": 658,
+        "used": 31,
+        "coverage": 100,
+        "multi": 99.013021,
+        "mean": 4.581901
+      },
+      "labelsChanged": 346,
+      "pitchChanged": 0
+    },
+    {
+      "id": "forbidden",
+      "name": "故宫·太和殿",
+      "n": 36,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 144,
+        "used": 36,
+        "coverage": 72.65625,
+        "multi": 27.34375,
+        "mean": 1.0625
+      },
+      "noSupport": {
+        "notes": 302,
+        "used": 34,
+        "coverage": 98.177083,
+        "multi": 86.848958,
+        "mean": 4.311198
+      },
+      "ensemble": {
+        "notes": 318,
+        "used": 36,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.282552
+      },
+      "recommended": {
+        "notes": 318,
+        "used": 36,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.282552
+      },
+      "labelsChanged": 318,
+      "pitchChanged": 0
+    },
+    {
+      "id": "potala",
+      "name": "布达拉宫",
+      "n": 117,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 125,
+        "used": 117,
+        "coverage": 80.34668,
+        "multi": 59.301758,
+        "mean": 2.048584
+      },
+      "noSupport": {
+        "notes": 763,
+        "used": 115,
+        "coverage": 98.4375,
+        "multi": 87.5,
+        "mean": 6.610677
+      },
+      "ensemble": {
+        "notes": 779,
+        "used": 117,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 8.582031
+      },
+      "recommended": {
+        "notes": 1026,
+        "used": 117,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 6.386562
+      },
+      "labelsChanged": 779,
+      "pitchChanged": 0
+    },
+    {
+      "id": "whitehouse",
+      "name": "白宫",
+      "n": 33,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 34,
+        "used": 33,
+        "coverage": 68.75,
+        "multi": 34.375,
+        "mean": 1.179688
+      },
+      "noSupport": {
+        "notes": 330,
+        "used": 31,
+        "coverage": 100,
+        "multi": 88.541667,
+        "mean": 3.666667
+      },
+      "ensemble": {
+        "notes": 346,
+        "used": 33,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.638021
+      },
+      "recommended": {
+        "notes": 346,
+        "used": 33,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.638021
+      },
+      "labelsChanged": 346,
+      "pitchChanged": 0
+    },
+    {
+      "id": "fallingwater",
+      "name": "流水别墅",
+      "n": 10,
+      "basis": "atlas",
+      "style": "ambient",
+      "geometry": {
+        "notes": 10,
+        "used": 10,
+        "coverage": 37.109375,
+        "multi": 20.507813,
+        "mean": 0.899414
+      },
+      "noSupport": {
+        "notes": 20,
+        "used": 8,
+        "coverage": 84.244792,
+        "multi": 40.755208,
+        "mean": 1.359375
+      },
+      "ensemble": {
+        "notes": 36,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.330729
+      },
+      "recommended": {
+        "notes": 115,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.330729
+      },
+      "labelsChanged": 36,
+      "pitchChanged": 0
+    },
+    {
+      "id": "guggenheim",
+      "name": "古根海姆博物馆",
+      "n": 35,
+      "basis": "atlas",
+      "style": "ambient",
+      "geometry": {
+        "notes": 46,
+        "used": 35,
+        "coverage": 99.902344,
+        "multi": 99.902344,
+        "mean": 4.246094
+      },
+      "noSupport": {
+        "notes": 253,
+        "used": 33,
+        "coverage": 100,
+        "multi": 84.375,
+        "mean": 4.299479
+      },
+      "ensemble": {
+        "notes": 269,
+        "used": 35,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.270833
+      },
+      "recommended": {
+        "notes": 275,
+        "used": 35,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.270833
+      },
+      "labelsChanged": 269,
+      "pitchChanged": 0
+    },
+    {
+      "id": "bauhaus",
+      "name": "包豪斯校舍",
+      "n": 25,
+      "basis": "atlas",
+      "style": "minimal",
+      "geometry": {
+        "notes": 25,
+        "used": 25,
+        "coverage": 65.625,
+        "multi": 21.09375,
+        "mean": 0.945313
+      },
+      "noSupport": {
+        "notes": 328,
+        "used": 23,
+        "coverage": 100,
+        "multi": 68.880208,
+        "mean": 2.973958
+      },
+      "ensemble": {
+        "notes": 344,
+        "used": 25,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.945313
+      },
+      "recommended": {
+        "notes": 449,
+        "used": 25,
+        "coverage": 100,
+        "multi": 98.640625,
+        "mean": 4.347396
+      },
+      "labelsChanged": 344,
+      "pitchChanged": 0
+    },
+    {
+      "id": "cathedral",
+      "name": "巴黎圣母院",
+      "n": 25,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 43,
+        "used": 25,
+        "coverage": 46.191406,
+        "multi": 22.973633,
+        "mean": 0.82959
+      },
+      "noSupport": {
+        "notes": 324,
+        "used": 23,
+        "coverage": 100,
+        "multi": 85.546875,
+        "mean": 3.005208
+      },
+      "ensemble": {
+        "notes": 340,
+        "used": 25,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.976563
+      },
+      "recommended": {
+        "notes": 340,
+        "used": 25,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.976563
+      },
+      "labelsChanged": 340,
+      "pitchChanged": 0
+    },
+    {
+      "id": "cologne",
+      "name": "科隆大教堂",
+      "n": 36,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 86,
+        "used": 36,
+        "coverage": 37.353516,
+        "multi": 13.427734,
+        "mean": 0.548584
+      },
+      "noSupport": {
+        "notes": 449,
+        "used": 34,
+        "coverage": 100,
+        "multi": 87.5,
+        "mean": 4.183594
+      },
+      "ensemble": {
+        "notes": 465,
+        "used": 36,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.154948
+      },
+      "recommended": {
+        "notes": 465,
+        "used": 36,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.154948
+      },
+      "labelsChanged": 465,
+      "pitchChanged": 0
+    },
+    {
+      "id": "pantheon",
+      "name": "万神殿",
+      "n": 48,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 48,
+        "used": 48,
+        "coverage": 76.660156,
+        "multi": 36.914063,
+        "mean": 1.312988
+      },
+      "noSupport": {
+        "notes": 433,
+        "used": 46,
+        "coverage": 100,
+        "multi": 85.15625,
+        "mean": 4.921875
+      },
+      "ensemble": {
+        "notes": 449,
+        "used": 48,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.893229
+      },
+      "recommended": {
+        "notes": 449,
+        "used": 48,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.893229
+      },
+      "labelsChanged": 449,
+      "pitchChanged": 0
+    },
+    {
+      "id": "taj",
+      "name": "泰姬陵",
+      "n": 7,
+      "basis": "atlas",
+      "style": "india",
+      "geometry": {
+        "notes": 7,
+        "used": 7,
+        "coverage": 7.03125,
+        "multi": 5.46875,
+        "mean": 0.140625
+      },
+      "noSupport": {
+        "notes": 155,
+        "used": 5,
+        "coverage": 100,
+        "multi": 30.208333,
+        "mean": 1.411458
+      },
+      "ensemble": {
+        "notes": 171,
+        "used": 7,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 3.382813
+      },
+      "recommended": {
+        "notes": 345,
+        "used": 7,
+        "coverage": 100,
+        "multi": 99.260417,
+        "mean": 3.079297
+      },
+      "labelsChanged": 171,
+      "pitchChanged": 0
+    },
+    {
+      "id": "blue-mosque",
+      "name": "蓝色清真寺",
+      "n": 17,
+      "basis": "atlas",
+      "style": "arab",
+      "geometry": {
+        "notes": 43,
+        "used": 17,
+        "coverage": 19.53125,
+        "multi": 5.46875,
+        "mean": 0.265625
+      },
+      "noSupport": {
+        "notes": 223,
+        "used": 15,
+        "coverage": 100,
+        "multi": 78.125,
+        "mean": 2.195313
+      },
+      "ensemble": {
+        "notes": 239,
+        "used": 17,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.166667
+      },
+      "recommended": {
+        "notes": 239,
+        "used": 17,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.166667
+      },
+      "labelsChanged": 239,
+      "pitchChanged": 0
+    },
+    {
+      "id": "sultan-mosque",
+      "name": "苏丹回教堂",
+      "n": 21,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 30,
+        "used": 21,
+        "coverage": 54.711914,
+        "multi": 17.407227,
+        "mean": 0.759277
+      },
+      "noSupport": {
+        "notes": 284,
+        "used": 19,
+        "coverage": 100,
+        "multi": 74.088542,
+        "mean": 2.667969
+      },
+      "ensemble": {
+        "notes": 300,
+        "used": 21,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.639323
+      },
+      "recommended": {
+        "notes": 555,
+        "used": 21,
+        "coverage": 100,
+        "multi": 98.135625,
+        "mean": 3.634505
+      },
+      "labelsChanged": 300,
+      "pitchChanged": 0
+    },
+    {
+      "id": "tianjin",
+      "name": "西开教堂",
+      "n": 43,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 54,
+        "used": 43,
+        "coverage": 80.46875,
+        "multi": 48.4375,
+        "mean": 1.507813
+      },
+      "noSupport": {
+        "notes": 452,
+        "used": 41,
+        "coverage": 100,
+        "multi": 84.505208,
+        "mean": 4.509115
+      },
+      "ensemble": {
+        "notes": 468,
+        "used": 43,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.480469
+      },
+      "recommended": {
+        "notes": 468,
+        "used": 43,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.480469
+      },
+      "labelsChanged": 468,
+      "pitchChanged": 0
+    },
+    {
+      "id": "chengde",
+      "name": "普宁寺·大乘之阁",
+      "n": 52,
+      "basis": "geometry",
+      "style": "china",
+      "geometry": {
+        "notes": 99,
+        "used": 52,
+        "coverage": 76.953125,
+        "multi": 54.296875,
+        "mean": 1.703125
+      },
+      "noSupport": {
+        "notes": 528,
+        "used": 50,
+        "coverage": 100,
+        "multi": 88.411458,
+        "mean": 5.338542
+      },
+      "ensemble": {
+        "notes": 544,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.309896
+      },
+      "recommended": {
+        "notes": 544,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.309896
+      },
+      "labelsChanged": 544,
+      "pitchChanged": 0
+    },
+    {
+      "id": "hohhot",
+      "name": "呼和浩特五塔寺",
+      "n": 7,
+      "basis": "geometry",
+      "style": "minimal",
+      "geometry": {
+        "notes": 13,
+        "used": 7,
+        "coverage": 50,
+        "multi": 26.5625,
+        "mean": 0.789063
+      },
+      "noSupport": {
+        "notes": 79,
+        "used": 5,
+        "coverage": 81.380208,
+        "multi": 28.125,
+        "mean": 1.188802
+      },
+      "ensemble": {
+        "notes": 95,
+        "used": 7,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.160156
+      },
+      "recommended": {
+        "notes": 328,
+        "used": 7,
+        "coverage": 100,
+        "multi": 95.945313,
+        "mean": 3.012956
+      },
+      "labelsChanged": 95,
+      "pitchChanged": 0
+    },
+    {
+      "id": "shenyang",
+      "name": "沈阳故宫",
+      "n": 117,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 600,
+        "used": 117,
+        "coverage": 93.310547,
+        "multi": 79.785156,
+        "mean": 3.39209
+      },
+      "noSupport": {
+        "notes": 729,
+        "used": 115,
+        "coverage": 100,
+        "multi": 89.322917,
+        "mean": 6.707031
+      },
+      "ensemble": {
+        "notes": 745,
+        "used": 117,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.678385
+      },
+      "recommended": {
+        "notes": 745,
+        "used": 117,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.678385
+      },
+      "labelsChanged": 745,
+      "pitchChanged": 0
+    },
+    {
+      "id": "jilin",
+      "name": "吉林市天主堂",
+      "n": 22,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 42,
+        "used": 22,
+        "coverage": 29.6875,
+        "multi": 9.375,
+        "mean": 0.445313
+      },
+      "noSupport": {
+        "notes": 274,
+        "used": 20,
+        "coverage": 91.145833,
+        "multi": 73.828125,
+        "mean": 2.796875
+      },
+      "ensemble": {
+        "notes": 290,
+        "used": 22,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 4.768229
+      },
+      "recommended": {
+        "notes": 290,
+        "used": 22,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 4.768229
+      },
+      "labelsChanged": 290,
+      "pitchChanged": 0
+    },
+    {
+      "id": "shanghai",
+      "name": "东方明珠塔",
+      "n": 18,
+      "basis": "atlas",
+      "style": "citypop",
+      "geometry": {
+        "notes": 20,
+        "used": 18,
+        "coverage": 59.375,
+        "multi": 15.625,
+        "mean": 0.804688
+      },
+      "noSupport": {
+        "notes": 213,
+        "used": 16,
+        "coverage": 100,
+        "multi": 74.869792,
+        "mean": 2.325521
+      },
+      "ensemble": {
+        "notes": 229,
+        "used": 18,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.296875
+      },
+      "recommended": {
+        "notes": 610,
+        "used": 18,
+        "coverage": 100,
+        "multi": 86.230469,
+        "mean": 3.289792
+      },
+      "labelsChanged": 229,
+      "pitchChanged": 0
+    },
+    {
+      "id": "tengwang",
+      "name": "滕王阁",
+      "n": 52,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 106,
+        "used": 52,
+        "coverage": 98.925781,
+        "multi": 90.673828,
+        "mean": 3.991211
+      },
+      "noSupport": {
+        "notes": 357,
+        "used": 50,
+        "coverage": 100,
+        "multi": 87.630208,
+        "mean": 5.429688
+      },
+      "ensemble": {
+        "notes": 373,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.401042
+      },
+      "recommended": {
+        "notes": 373,
+        "used": 52,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.401042
+      },
+      "labelsChanged": 373,
+      "pitchChanged": 0
+    },
+    {
+      "id": "qingdao",
+      "name": "圣弥厄尔教堂",
+      "n": 32,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 44,
+        "used": 32,
+        "coverage": 33.59375,
+        "multi": 20.3125,
+        "mean": 0.59375
+      },
+      "noSupport": {
+        "notes": 406,
+        "used": 30,
+        "coverage": 97.005208,
+        "multi": 83.333333,
+        "mean": 3.807292
+      },
+      "ensemble": {
+        "notes": 422,
+        "used": 32,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.778646
+      },
+      "recommended": {
+        "notes": 422,
+        "used": 32,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.778646
+      },
+      "labelsChanged": 422,
+      "pitchChanged": 0
+    },
+    {
+      "id": "yueyang",
+      "name": "岳阳楼",
+      "n": 20,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 45,
+        "used": 20,
+        "coverage": 52.34375,
+        "multi": 37.011719,
+        "mean": 1.181641
+      },
+      "noSupport": {
+        "notes": 204,
+        "used": 18,
+        "coverage": 100,
+        "multi": 69.401042,
+        "mean": 2.842448
+      },
+      "ensemble": {
+        "notes": 220,
+        "used": 20,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.813802
+      },
+      "recommended": {
+        "notes": 220,
+        "used": 20,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 4.813802
+      },
+      "labelsChanged": 220,
+      "pitchChanged": 0
+    },
+    {
+      "id": "guangxi",
+      "name": "日月双塔",
+      "n": 8,
+      "basis": "geometry",
+      "style": "ambient",
+      "geometry": {
+        "notes": 13,
+        "used": 8,
+        "coverage": 31.445313,
+        "multi": 7.226563,
+        "mean": 0.386719
+      },
+      "noSupport": {
+        "notes": 132,
+        "used": 6,
+        "coverage": 79.557292,
+        "multi": 29.166667,
+        "mean": 1.410156
+      },
+      "ensemble": {
+        "notes": 148,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.38151
+      },
+      "recommended": {
+        "notes": 119,
+        "used": 8,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.38151
+      },
+      "labelsChanged": 148,
+      "pitchChanged": 0
+    },
+    {
+      "id": "haikou",
+      "name": "海口钟楼",
+      "n": 13,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 13,
+        "used": 13,
+        "coverage": 51.5625,
+        "multi": 10.15625,
+        "mean": 0.664063
+      },
+      "noSupport": {
+        "notes": 194,
+        "used": 11,
+        "coverage": 100,
+        "multi": 61.197917,
+        "mean": 1.8125
+      },
+      "ensemble": {
+        "notes": 210,
+        "used": 13,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 3.783854
+      },
+      "recommended": {
+        "notes": 480,
+        "used": 13,
+        "coverage": 100,
+        "multi": 96.947708,
+        "mean": 3.050234
+      },
+      "labelsChanged": 210,
+      "pitchChanged": 0
+    },
+    {
+      "id": "chongqing",
+      "name": "洪崖洞",
+      "n": 96,
+      "basis": "geometry",
+      "style": "guofeng",
+      "geometry": {
+        "notes": 393,
+        "used": 96,
+        "coverage": 70.996094,
+        "multi": 61.425781,
+        "mean": 2.408203
+      },
+      "noSupport": {
+        "notes": 607,
+        "used": 94,
+        "coverage": 100,
+        "multi": 89.973958,
+        "mean": 5.950521
+      },
+      "ensemble": {
+        "notes": 623,
+        "used": 96,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.921875
+      },
+      "recommended": {
+        "notes": 1040,
+        "used": 96,
+        "coverage": 100,
+        "multi": 99.016927,
+        "mean": 6.69543
+      },
+      "labelsChanged": 623,
+      "pitchChanged": 0
+    },
+    {
+      "id": "sichuan",
+      "name": "安顺廊桥",
+      "n": 12,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 75,
+        "used": 12,
+        "coverage": 80.46875,
+        "multi": 8.59375,
+        "mean": 0.890625
+      },
+      "noSupport": {
+        "notes": 136,
+        "used": 10,
+        "coverage": 81.901042,
+        "multi": 42.708333,
+        "mean": 1.514323
+      },
+      "ensemble": {
+        "notes": 152,
+        "used": 12,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.485677
+      },
+      "recommended": {
+        "notes": 152,
+        "used": 12,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.485677
+      },
+      "labelsChanged": 152,
+      "pitchChanged": 0
+    },
+    {
+      "id": "guizhou",
+      "name": "肇兴侗寨",
+      "n": 24,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 57,
+        "used": 24,
+        "coverage": 32.03125,
+        "multi": 2.34375,
+        "mean": 0.34375
+      },
+      "noSupport": {
+        "notes": 269,
+        "used": 22,
+        "coverage": 100,
+        "multi": 82.8125,
+        "mean": 3.067708
+      },
+      "ensemble": {
+        "notes": 285,
+        "used": 24,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.039062
+      },
+      "recommended": {
+        "notes": 601,
+        "used": 24,
+        "coverage": 100,
+        "multi": 98.177083,
+        "mean": 4.092839
+      },
+      "labelsChanged": 285,
+      "pitchChanged": 0
+    },
+    {
+      "id": "dali",
+      "name": "崇圣寺三塔",
+      "n": 10,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 27,
+        "used": 10,
+        "coverage": 50.78125,
+        "multi": 10.15625,
+        "mean": 0.65625
+      },
+      "noSupport": {
+        "notes": 144,
+        "used": 8,
+        "coverage": 89.322917,
+        "multi": 38.151042,
+        "mean": 1.548177
+      },
+      "ensemble": {
+        "notes": 160,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.519531
+      },
+      "recommended": {
+        "notes": 160,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.519531
+      },
+      "labelsChanged": 160,
+      "pitchChanged": 0
+    },
+    {
+      "id": "xian",
+      "name": "大雁塔",
+      "n": 14,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 15,
+        "used": 14,
+        "coverage": 30.46875,
+        "multi": 13.28125,
+        "mean": 0.453125
+      },
+      "noSupport": {
+        "notes": 159,
+        "used": 12,
+        "coverage": 78.255208,
+        "multi": 58.463542,
+        "mean": 1.542969
+      },
+      "ensemble": {
+        "notes": 175,
+        "used": 14,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.514323
+      },
+      "recommended": {
+        "notes": 175,
+        "used": 14,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.514323
+      },
+      "labelsChanged": 175,
+      "pitchChanged": 0
+    },
+    {
+      "id": "jiayu",
+      "name": "嘉峪关关城",
+      "n": 30,
+      "basis": "geometry",
+      "style": "citypop",
+      "geometry": {
+        "notes": 55,
+        "used": 30,
+        "coverage": 99.902344,
+        "multi": 64.794922,
+        "mean": 2.363525
+      },
+      "noSupport": {
+        "notes": 239,
+        "used": 28,
+        "coverage": 100,
+        "multi": 83.463542,
+        "mean": 3.666667
+      },
+      "ensemble": {
+        "notes": 255,
+        "used": 30,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.638021
+      },
+      "recommended": {
+        "notes": 794,
+        "used": 30,
+        "coverage": 100,
+        "multi": 95.688802,
+        "mean": 4.367721
+      },
+      "labelsChanged": 255,
+      "pitchChanged": 0
+    },
+    {
+      "id": "qinghai",
+      "name": "东关清真大寺",
+      "n": 99,
+      "basis": "geometry",
+      "style": "lofi",
+      "geometry": {
+        "notes": 109,
+        "used": 99,
+        "coverage": 85.083008,
+        "multi": 81.396484,
+        "mean": 3.161377
+      },
+      "noSupport": {
+        "notes": 569,
+        "used": 97,
+        "coverage": 99.21875,
+        "multi": 88.411458,
+        "mean": 5.925781
+      },
+      "ensemble": {
+        "notes": 585,
+        "used": 99,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.897135
+      },
+      "recommended": {
+        "notes": 901,
+        "used": 99,
+        "coverage": 100,
+        "multi": 98.596354,
+        "mean": 6.231536
+      },
+      "labelsChanged": 585,
+      "pitchChanged": 0
+    },
+    {
+      "id": "ningxia",
+      "name": "承天寺塔",
+      "n": 19,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 19,
+        "used": 19,
+        "coverage": 5.566406,
+        "multi": 3.320313,
+        "mean": 0.165039
+      },
+      "noSupport": {
+        "notes": 245,
+        "used": 17,
+        "coverage": 91.145833,
+        "multi": 76.432292,
+        "mean": 2.229167
+      },
+      "ensemble": {
+        "notes": 261,
+        "used": 19,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 4.200521
+      },
+      "recommended": {
+        "notes": 261,
+        "used": 19,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 4.200521
+      },
+      "labelsChanged": 261,
+      "pitchChanged": 0
+    },
+    {
+      "id": "turpan",
+      "name": "苏公塔",
+      "n": 25,
+      "basis": "atlas",
+      "style": "arab",
+      "geometry": {
+        "notes": 33,
+        "used": 25,
+        "coverage": 100,
+        "multi": 49.21875,
+        "mean": 1.566406
+      },
+      "noSupport": {
+        "notes": 321,
+        "used": 23,
+        "coverage": 91.536458,
+        "multi": 68.880208,
+        "mean": 3.171875
+      },
+      "ensemble": {
+        "notes": 337,
+        "used": 25,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.143229
+      },
+      "recommended": {
+        "notes": 337,
+        "used": 25,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.143229
+      },
+      "labelsChanged": 337,
+      "pitchChanged": 0
+    },
+    {
+      "id": "hongkong",
+      "name": "中银大厦",
+      "n": 21,
+      "basis": "atlas",
+      "style": "citypop",
+      "geometry": {
+        "notes": 22,
+        "used": 21,
+        "coverage": 30.46875,
+        "multi": 21.09375,
+        "mean": 1.4375
+      },
+      "noSupport": {
+        "notes": 248,
+        "used": 19,
+        "coverage": 92.447917,
+        "multi": 75.911458,
+        "mean": 2.69401
+      },
+      "ensemble": {
+        "notes": 264,
+        "used": 21,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 4.665365
+      },
+      "recommended": {
+        "notes": 637,
+        "used": 21,
+        "coverage": 100,
+        "multi": 81.820313,
+        "mean": 3.540117
+      },
+      "labelsChanged": 264,
+      "pitchChanged": 0
+    },
+    {
+      "id": "macao",
+      "name": "大三巴牌坊",
+      "n": 41,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 41,
+        "used": 41,
+        "coverage": 43.75,
+        "multi": 19.628906,
+        "mean": 0.797852
+      },
+      "noSupport": {
+        "notes": 309,
+        "used": 39,
+        "coverage": 100,
+        "multi": 85.546875,
+        "mean": 4.445312
+      },
+      "ensemble": {
+        "notes": 325,
+        "used": 41,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.416667
+      },
+      "recommended": {
+        "notes": 325,
+        "used": 41,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.416667
+      },
+      "labelsChanged": 325,
+      "pitchChanged": 0
+    },
+    {
+      "id": "taipei",
+      "name": "中正纪念堂",
+      "n": 10,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 25,
+        "used": 10,
+        "coverage": 100,
+        "multi": 92.1875,
+        "mean": 2.414063
+      },
+      "noSupport": {
+        "notes": 70,
+        "used": 8,
+        "coverage": 92.057292,
+        "multi": 40.755208,
+        "mean": 1.497396
+      },
+      "ensemble": {
+        "notes": 86,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.46875
+      },
+      "recommended": {
+        "notes": 86,
+        "used": 10,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 3.46875
+      },
+      "labelsChanged": 86,
+      "pitchChanged": 0
+    },
+    {
+      "id": "pisa",
+      "name": "比萨斜塔",
+      "n": 160,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 277,
+        "used": 160,
+        "coverage": 96.191406,
+        "multi": 77.832031,
+        "mean": 3.476563
+      },
+      "noSupport": {
+        "notes": 792,
+        "used": 158,
+        "coverage": 100,
+        "multi": 89.973958,
+        "mean": 8.389323
+      },
+      "ensemble": {
+        "notes": 808,
+        "used": 160,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 10.360677
+      },
+      "recommended": {
+        "notes": 808,
+        "used": 160,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 10.360677
+      },
+      "labelsChanged": 808,
+      "pitchChanged": 0
+    },
+    {
+      "id": "sagrada",
+      "name": "圣家堂",
+      "n": 27,
+      "basis": "geometry",
+      "style": "minimal",
+      "geometry": {
+        "notes": 46,
+        "used": 27,
+        "coverage": 26.611328,
+        "multi": 9.179688,
+        "mean": 0.381348
+      },
+      "noSupport": {
+        "notes": 264,
+        "used": 25,
+        "coverage": 97.265625,
+        "multi": 84.895833,
+        "mean": 3.19401
+      },
+      "ensemble": {
+        "notes": 280,
+        "used": 27,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.165365
+      },
+      "recommended": {
+        "notes": 544,
+        "used": 27,
+        "coverage": 100,
+        "multi": 98.497396,
+        "mean": 4.716471
+      },
+      "labelsChanged": 280,
+      "pitchChanged": 0
+    },
+    {
+      "id": "capitol",
+      "name": "美国国会大厦",
+      "n": 69,
+      "basis": "atlas",
+      "style": "europe",
+      "geometry": {
+        "notes": 69,
+        "used": 69,
+        "coverage": 56.176758,
+        "multi": 25.366211,
+        "mean": 0.883057
+      },
+      "noSupport": {
+        "notes": 480,
+        "used": 67,
+        "coverage": 97.786458,
+        "multi": 87.369792,
+        "mean": 5.580729
+      },
+      "ensemble": {
+        "notes": 496,
+        "used": 69,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.552083
+      },
+      "recommended": {
+        "notes": 496,
+        "used": 69,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.552083
+      },
+      "labelsChanged": 496,
+      "pitchChanged": 0
+    },
+    {
+      "id": "rosada",
+      "name": "玫瑰宫",
+      "n": 63,
+      "basis": "geometry",
+      "style": "citypop",
+      "geometry": {
+        "notes": 98,
+        "used": 63,
+        "coverage": 53.90625,
+        "multi": 30.175781,
+        "mean": 1.126953
+      },
+      "noSupport": {
+        "notes": 584,
+        "used": 61,
+        "coverage": 98.828125,
+        "multi": 87.890625,
+        "mean": 5.643229
+      },
+      "ensemble": {
+        "notes": 600,
+        "used": 63,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.614583
+      },
+      "recommended": {
+        "notes": 996,
+        "used": 63,
+        "coverage": 100,
+        "multi": 91.684896,
+        "mean": 5.558568
+      },
+      "labelsChanged": 600,
+      "pitchChanged": 0
+    },
+    {
+      "id": "beehive",
+      "name": "蜂巢大厦",
+      "n": 101,
+      "basis": "atlas",
+      "style": "minimal",
+      "geometry": {
+        "notes": 109,
+        "used": 101,
+        "coverage": 95.166016,
+        "multi": 85.351563,
+        "mean": 4.283691
+      },
+      "noSupport": {
+        "notes": 639,
+        "used": 99,
+        "coverage": 100,
+        "multi": 88.541667,
+        "mean": 6.25651
+      },
+      "ensemble": {
+        "notes": 655,
+        "used": 101,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 8.227865
+      },
+      "recommended": {
+        "notes": 842,
+        "used": 101,
+        "coverage": 100,
+        "multi": 99.442708,
+        "mean": 7.287513
+      },
+      "labelsChanged": 655,
+      "pitchChanged": 0
+    },
+    {
+      "id": "dunhuang",
+      "name": "莫高窟·九层楼",
+      "n": 51,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 77,
+        "used": 51,
+        "coverage": 84.863281,
+        "multi": 39.941406,
+        "mean": 1.745117
+      },
+      "noSupport": {
+        "notes": 385,
+        "used": 49,
+        "coverage": 96.744792,
+        "multi": 86.197917,
+        "mean": 5.085938
+      },
+      "ensemble": {
+        "notes": 401,
+        "used": 51,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.057292
+      },
+      "recommended": {
+        "notes": 401,
+        "used": 51,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 7.057292
+      },
+      "labelsChanged": 401,
+      "pitchChanged": 0
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州塔",
+      "n": 27,
+      "basis": "atlas",
+      "style": "ambient",
+      "geometry": {
+        "notes": 45,
+        "used": 27,
+        "coverage": 73.681641,
+        "multi": 38.525391,
+        "mean": 1.348633
+      },
+      "noSupport": {
+        "notes": 320,
+        "used": 25,
+        "coverage": 93.880208,
+        "multi": 80.729167,
+        "mean": 3.361979
+      },
+      "ensemble": {
+        "notes": 336,
+        "used": 27,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.333333
+      },
+      "recommended": {
+        "notes": 230,
+        "used": 27,
+        "coverage": 100,
+        "multi": 98.697917,
+        "mean": 5.333333
+      },
+      "labelsChanged": 336,
+      "pitchChanged": 0
+    },
+    {
+      "id": "neumayer",
+      "name": "诺伊迈尔三号站",
+      "n": 33,
+      "basis": "atlas",
+      "style": "modern",
+      "geometry": {
+        "notes": 39,
+        "used": 33,
+        "coverage": 39.453125,
+        "multi": 11.523438,
+        "mean": 0.529297
+      },
+      "noSupport": {
+        "notes": 430,
+        "used": 31,
+        "coverage": 100,
+        "multi": 86.71875,
+        "mean": 3.990885
+      },
+      "ensemble": {
+        "notes": 446,
+        "used": 33,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.96224
+      },
+      "recommended": {
+        "notes": 446,
+        "used": 33,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 5.96224
+      },
+      "labelsChanged": 446,
+      "pitchChanged": 0
+    },
+    {
+      "id": "xianbell",
+      "name": "西安钟楼",
+      "n": 47,
+      "basis": "atlas",
+      "style": "china",
+      "geometry": {
+        "notes": 71,
+        "used": 47,
+        "coverage": 87.109375,
+        "multi": 61.328125,
+        "mean": 2.289063
+      },
+      "noSupport": {
+        "notes": 312,
+        "used": 45,
+        "coverage": 100,
+        "multi": 88.151042,
+        "mean": 4.872396
+      },
+      "ensemble": {
+        "notes": 328,
+        "used": 47,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.84375
+      },
+      "recommended": {
+        "notes": 328,
+        "used": 47,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 6.84375
+      },
+      "labelsChanged": 328,
+      "pitchChanged": 0
+    },
+    {
+      "id": "tianjineye",
+      "name": "天津之眼",
+      "n": 50,
+      "basis": "atlas",
+      "style": "citypop",
+      "geometry": {
+        "notes": 116,
+        "used": 50,
+        "coverage": 40.673828,
+        "multi": 28.466797,
+        "mean": 1.006348
+      },
+      "noSupport": {
+        "notes": 403,
+        "used": 48,
+        "coverage": 100,
+        "multi": 84.635417,
+        "mean": 5.048177
+      },
+      "ensemble": {
+        "notes": 419,
+        "used": 50,
+        "coverage": 100,
+        "multi": 99.479167,
+        "mean": 7.019531
+      },
+      "recommended": {
+        "notes": 911,
+        "used": 50,
+        "coverage": 100,
+        "multi": 95.540365,
+        "mean": 5.543372
+      },
+      "labelsChanged": 419,
+      "pitchChanged": 0
+    }
+  ]
+}

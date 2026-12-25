@@ -1,0 +1,5 @@
+# The Apple Silicon setup used by the project.
+sam3-mlx==0.4.2
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0

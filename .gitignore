@@ -30,6 +30,7 @@ __pycache__/
 !docs/player.png
 !BuildingScore_v03/reference.png
 node_modules/
+runtime/
 uploads/
 private/
 evidence/*

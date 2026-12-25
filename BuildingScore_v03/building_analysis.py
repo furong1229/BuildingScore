@@ -125,7 +125,7 @@ def analyze(image, checkpoint):
         else:
             accepted = 0
             for index, mask, confidence in selected:
-                part = convert(mask, PROMPTS[prompt], f'{len(report)}_{index}', prompt)
+                part = convert(mask, PROMPTS.get(prompt, 'melody'), f'{len(report)}_{index}', prompt)
                 if not part:
                     continue
                 part.update(semanticLabel=prompt, confidence=confidence, reviewStatus='unreviewed',

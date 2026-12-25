@@ -52,14 +52,15 @@ def convert(mask, role, ident, label='unknown'):
     if len(path)<2:return None
     return {'contours':contours,'holes':holes,'retainedAreaRatio':float(m.sum()/max(1,original.sum())),'id':ident,'role':role,'label':label,'polygon':(p/np.array([w,h])).tolist(),'path':path,'areaRatio':float(m.sum()/(h*w))}
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('image');ap.add_argument('--out',default='segmented');ap.add_argument('--threshold',type=float,default=.5);ap.add_argument('--prompts',nargs='+',default=list(PROMPTS));a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('image');ap.add_argument('--out',default='segmented');ap.add_argument('--threshold',type=float,default=.5);ap.add_argument('--prompts',nargs='+',default=list(PROMPTS));ap.add_argument('--checkpoint',type=Path);a=ap.parse_args()
     from sam3_mlx import run
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True); im=ImageOps.exif_transpose(Image.open(a.image)).convert('RGB');im.save(out/'input.png'); w,h=im.size
     parts=[]; accepted=[]; report=[]
     for k,prompt in enumerate(a.prompts):
         role=PROMPTS.get(prompt.lower()); t=time.monotonic(); target=out/f'prompt_{k:02d}';target.mkdir(exist_ok=True)
         # Separate prompts retain their own scores and masks for review.
-        run(image_path=str(out/'input.png'),prompt=prompt,output_dir=str(target),confidence_threshold=a.threshold)
+        run(image_path=str(out/'input.png'),prompt=prompt,output_dir=str(target),confidence_threshold=a.threshold,
+            weights_path=a.checkpoint)
         masks=np.load(target/'masks.npy',allow_pickle=False); count=0
         prediction=json.loads((target/'prediction.json').read_text())
         for i,m,confidence in select_masks(masks,prediction['scores'],(h,w),a.threshold):

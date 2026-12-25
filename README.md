@@ -4,7 +4,7 @@
 
 BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器起音时，白色线条沿照片中的构件展开。点开分谱，可以找到每个声音的位置、音区和音乐职能。
 
-**[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)**　·　[下载离线演示](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/BuildingScore.html)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)　·　[下载源码](https://github.com/furong1229/BuildingScore/archive/refs/heads/main.zip)
+**[下载 Mac 或 Windows 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.13)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
 
 ![天坛祈年殿正在演奏。左侧照片中的构件标注对应右侧播放器的当前声部。](docs/player.png)
 
@@ -21,13 +21,20 @@ BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器�
 | [单文件演示](docs/BuildingScore.html) | 6 首作品、12 种配器选项、分谱、专业版手动编辑 | 下载后用桌面 Chrome 打开，无需安装模型 |
 | [演奏录像](docs/temple.mp4) | 祈年殿完整有声演奏 | 任意支持 MP4 的播放器 |
 | 本地网页版 | 71 首作品、配器试听、构件编辑、分享模板 | Python 3 即可启动曲库 |
-| 新照片自动分析 | 建筑主体、构件候选、配器推荐、可视化演奏 | 另行配置 SAM 3 MLX 和模型权重 |
+| 一键启动包 | 71 首曲库、上传照片、识别构件、生成演奏 | Apple 芯片 Mac 或 Windows x64，按照首次启动提示安装 |
 
 在线站点的新照片分析依赖项目主机在线。主机离线时可继续播放预存曲库。离线演示不会上传照片或发布作品。本地完整版点击「录制并发布」会将完整演奏视频发送到 BuildingScore 在线站点，试用曲库无需执行该操作。
 
 ## 本地运行
 
-解压源码，在仓库根目录运行以下命令。
+从版本页下载对应的 ZIP，完整解压后双击启动文件。首次运行保持联网，按回车安装 Python、识别依赖和模型。浏览器打开后，点击「上传建筑照片」，识别完成后点击播放。之后在这台电脑上双击同一文件即可使用。
+
+| 下载 | 解压后双击 | 照片识别 |
+| --- | --- | --- |
+| [Apple 芯片 Mac](https://github.com/furong1229/BuildingScore/releases/download/v0.9.13/BuildingScore-v0.9.13-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` | SAM 3 MLX，模型约 3.4 GB |
+| [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.13/BuildingScore-v0.9.13-Windows-x64.zip) | `Start-BuildingScore.cmd` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
+
+也可以从源码启动曲库。在仓库根目录运行以下命令。
 
 ```sh
 python3 BuildingScore_v03/server.py --port 8765
@@ -35,7 +42,7 @@ python3 BuildingScore_v03/server.py --port 8765
 
 打开 [普通版 · 祈年殿](http://127.0.0.1:8765/?mode=listen&sample=temple) 或 [专业版 · 清华二校门](http://127.0.0.1:8765/?mode=studio&sample=tsinghua)。Windows 可将 `python3` 改为 `py -3`。服务仅监听本机，按 Ctrl+C 退出。
 
-查看 [识别服务安装与常见问题](docs/setup.md)，了解如何用自己的照片生成演奏。
+系统要求与常见问题见 [本地安装说明](docs/setup.md)。
 
 ## 一张照片如何变成一份乐谱
 

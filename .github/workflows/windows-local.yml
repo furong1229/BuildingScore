@@ -1,0 +1,33 @@
+name: Windows local launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/local-launch]
+permissions:
+  contents: read
+jobs:
+  windows-local:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and extract the Windows download
+        shell: pwsh
+        run: |
+          python tools/build_local_release.py --target Windows-x64 --out "$env:RUNNER_TEMP\bs-zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $zip = Get-ChildItem "$env:RUNNER_TEMP\bs-zip\*.zip" | Select-Object -First 1
+          Expand-Archive $zip.FullName "$env:RUNNER_TEMP\BuildingScore Test"
+      - name: Install model and verify a new photo has sound and animation
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m pip install playwright==1.65.3 Pillow==12.2.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $package = Get-ChildItem "$env:RUNNER_TEMP\BuildingScore Test" -Directory | Select-Object -First 1
+          $env:BUILDINGSCORE_DATA_DIR = "$env:RUNNER_TEMP\BuildingScore Data"
+          python tools/test_local_upload.py $package.FullName --backend grounding-dino-sam2 --browser msedge --install
+          exit $LASTEXITCODE

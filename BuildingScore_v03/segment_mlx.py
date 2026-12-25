@@ -60,7 +60,7 @@ def main():
         role=PROMPTS.get(prompt.lower()); t=time.monotonic(); target=out/f'prompt_{k:02d}';target.mkdir(exist_ok=True)
         # Separate prompts retain their own scores and masks for review.
         run(image_path=str(out/'input.png'),prompt=prompt,output_dir=str(target),confidence_threshold=a.threshold,
-            weights_path=a.checkpoint)
+            weights_path=a.checkpoint.parent if a.checkpoint else None)
         masks=np.load(target/'masks.npy',allow_pickle=False); count=0
         prediction=json.loads((target/'prediction.json').read_text())
         for i,m,confidence in select_masks(masks,prediction['scores'],(h,w),a.threshold):

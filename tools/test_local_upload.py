@@ -73,6 +73,7 @@ def wait_for_server(process, log, backend):
             assert health["modelReady"] and health["backend"] == backend, health
             with urlopen(url + "/app.mjs", timeout=4) as module:
                 assert module.headers.get_content_type() == "text/javascript", module.headers["Content-Type"]
+                module.read()
             return url
         time.sleep(.25)
     raise RuntimeError(f"Launcher did not open the local server\n{output}")

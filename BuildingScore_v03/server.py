@@ -58,6 +58,16 @@ def analysis_command(auto, prompts, threshold):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    # Windows MIME registrations vary by machine. ES modules must have a JS MIME type.
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        '.mjs': 'text/javascript',
+        '.css': 'text/css',
+        '.json': 'application/json',
+        '.webp': 'image/webp',
+        '.woff2': 'font/woff2',
+    }
+
     def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT),**kw)
     def end_headers(self):
         # Editable local modules must be revalidated together with the page.

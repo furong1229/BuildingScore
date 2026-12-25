@@ -60,6 +60,8 @@ def wait_for_server(process, log, backend):
             with urlopen(url + "/api/health", timeout=4) as request:
                 health = json.load(request)
             assert health["modelReady"] and health["backend"] == backend, health
+            with urlopen(url + "/app.mjs", timeout=4) as module:
+                assert module.headers.get_content_type() == "text/javascript", module.headers["Content-Type"]
             return url
         time.sleep(.25)
     raise RuntimeError(f"Launcher did not open the local server\n{output}")
@@ -75,6 +77,7 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page = browser.new_page(viewport={"width": 1420, "height": 940}, service_workers="block")
         errors, external = [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: print(message.text, flush=True) if message.type == "error" else None)
         page.on("request", lambda req: external.append(req.url) if req.url.startswith("http")
                 and not req.url.startswith(url + "/") else None)
         page.add_init_script(AUDIO_PROBE)

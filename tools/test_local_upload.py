@@ -11,9 +11,20 @@ import time
 from urllib.request import urlopen
 
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 from playwright.sync_api import sync_playwright
 
 AUDIO_PROBE = """
+const originalFetch = window.fetch;
+window.analysisResults = {};
+window.fetch = async (...args) => {
+    const response = await originalFetch(...args);
+    const path = new URL(response.url).pathname;
+    if (path === "/api/analyze" || path === "/api/segment") {
+        window.analysisResults[path] = {ok: response.ok, data: await response.clone().json()};
+    }
+    return response;
+};
 const Audio = window.AudioContext;
 window.AudioContext = class extends Audio {
     constructor(options) { super({...options, sinkId: {type: 'none'}}); }
@@ -70,7 +81,9 @@ def wait_for_server(process, log, backend):
 def verify_browser(url, source, directory, backend, browser_channel):
     with Image.open(source / "BuildingScore_v03/assets/temple.jpg") as image:
         photo = directory / "new-building.png"
-        image.convert("RGB").resize((960, round(960 * image.height / image.width))).save(photo)
+        metadata = PngInfo()
+        metadata.add_text("BuildingScore upload test", str(time.time_ns()))
+        image.convert("RGB").resize((960, round(960 * image.height / image.width))).save(photo, pnginfo=metadata)
     start = time.monotonic()
     with sync_playwright() as automation:
         browser = automation.chromium.launch(channel=browser_channel, headless=True)
@@ -83,10 +96,10 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page.add_init_script(AUDIO_PROBE)
         page.goto(url + "/?mode=listen")
         page.wait_for_selector("#perform:enabled")
-        with page.expect_response(lambda r: r.url == url + "/api/analyze", timeout=320_000) as response:
-            page.locator("#photo").set_input_files(photo)
-        result = response.value.json()
-        assert response.value.ok, result
+        page.locator("#photo").set_input_files(photo)
+        reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=320_000).json_value()
+        result = reply["data"]
+        assert reply["ok"], result
         building = result["building"]
         assert not result["cached"]
         assert not result.get("reference", {}).get("exact")
@@ -107,10 +120,10 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page.locator("#perform").click()
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
-        with page.expect_response(lambda r: r.url.startswith(url + "/api/segment?"), timeout=620_000) as manual:
-            page.locator("#segment").click()
-        assert manual.value.ok, manual.value.json()
-        assert manual.value.json()["building"]["components"], "Manual prompt returned no masks"
+        page.locator("#segment").click()
+        manual = page.wait_for_function("()=>window.analysisResults['/api/segment']", timeout=620_000).json_value()
+        assert manual["ok"], manual["data"]
+        assert manual["data"]["building"]["components"], "Manual prompt returned no masks"
         assert not errors and not external, (errors, external)
         browser.close()
     print(f"Fresh upload and prompt refinement completed in {time.monotonic() - start:.1f}s", flush=True)

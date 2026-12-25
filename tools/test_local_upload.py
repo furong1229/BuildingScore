@@ -121,6 +121,8 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page.locator("#perform").click()
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
+        if backend == "grounding-dino-sam2":
+            assert page.locator("#threshold").input_value() == "0.25"
         page.locator("#segment").click()
         manual = page.wait_for_function("()=>window.analysisResults['/api/segment']", timeout=620_000).json_value()
         assert manual["ok"], manual["data"]

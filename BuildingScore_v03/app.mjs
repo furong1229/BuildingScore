@@ -848,13 +848,18 @@ if(!window.BUILDINGSCORE_STANDALONE){
   async function checkService(){
     const ticket=analysisTicket;
     if(analysisBusy)return;
-    let ready=false;
+    let health;
     try{
-      const health=await (await fetch('/api/health')).json();
-      ready=health.modelReady;
+      health=await (await fetch('/api/health')).json();
     }catch{}
     if(ticket!==analysisTicket)return;
-    showService(ready);
+    const threshold=$('threshold');
+    // Detector and SAM 3 scores use different calibrations. Apply the backend
+    // default only while the user has left the field at its original value.
+    if(health?.backend==='grounding-dino-sam2'&&threshold.value===threshold.defaultValue){
+      threshold.defaultValue='0.25';
+    }
+    showService(Boolean(health?.modelReady));
   }
   checkService();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkService()});

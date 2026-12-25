@@ -1,5 +1,9 @@
 # 谱面实验与复现
 
+### Windows 0.9.14 的照片识别
+
+上一版 Windows 每张照片只扫描一次，将所有构件词合在一个提示中。新版本分组扫描，构件分布较稀疏时再放大局部。同一照片的候选框共用一次 SAM 2.1 图像编码，随后根据掩膜位置、重复程度及背景重叠筛选。Windows 的原生测试重新上传公开照片并检查分谱、声音和动画。候选构件数和掩膜重叠用于比较两版，语义仍需人工复核。[Grounding DINO](https://github.com/IDEA-Research/GroundingDINO) · [SAM 2](https://huggingface.co/docs/transformers/en/model_doc/sam2) · [局部切片检测论文](https://arxiv.org/abs/2202.06934)
+
 ## 在公开样本上复现
 
 使用 Node.js 24，在仓库根目录运行下列命令。谱面测试不需要安装模型，也不调用线上服务。

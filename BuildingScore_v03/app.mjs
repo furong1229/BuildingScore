@@ -691,7 +691,7 @@ async function recognizePhoto(mode){
   const revision=photoRevision,edit=componentRevision,file=photoFile,ticket=++analysisTicket;
   const isCurrent=()=>revision===photoRevision&&ticket===analysisTicket;
   const previous=analysisRequest;
-  const progress='正在生成音乐… 正在识别建筑构件';
+  const progress='正在生成音乐… 正在识别建筑整体和构件细节';
   setAnalysisBusy(true);
   analysisStatus(previous?'正在生成音乐… 等待上一张识别完成':progress);
   const running=(async()=>{
@@ -730,8 +730,9 @@ async function recognizePhoto(mode){
       refresh();
       const names=[...new Set(components.map(c=>componentDetail(c).name))];
       const examples=names.slice(0,4).join('、')+(names.length>4?'等':'');
-      const message=!audibleEvents.length?'已生成乐谱，请开启一个有音符的声部。':components.length<3
-        ? `识别到 ${components.length} 个构件，可播放试听。构件较少，可在编辑区补充。`
+      const sparse=components.length<3||(backend==='grounding-dino-sam2'&&components.length<6);
+      const message=!audibleEvents.length?'已生成乐谱，请开启一个有音符的声部。':sparse
+        ? `识别到 ${components.length} 个构件，可播放试听。若想补充细节，可裁近建筑后重传，或在专业版补充。`
         : `识别到 ${components.length} 个构件（${examples}），已生成 ${Number(playbackLimit.toFixed(1))} 秒演奏，点击播放。`;
       analysisStatus(message);
     }catch(error){
@@ -856,7 +857,7 @@ if(!window.BUILDINGSCORE_STANDALONE){
     const threshold=$('threshold');
     // Detector and SAM 3 scores use different calibrations. Apply the backend
     // default only while the user has left the field at its original value.
-    if(health?.backend==='grounding-dino-sam2'&&threshold.value===threshold.defaultValue){
+  if(health?.backend==='grounding-dino-sam2'&&threshold.value===threshold.defaultValue){
       threshold.defaultValue='0.25';
     }
     showService(Boolean(health?.modelReady));

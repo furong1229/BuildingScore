@@ -2,7 +2,7 @@
 
 ## 双击启动
 
-1. [打开版本下载页](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.13)，选择 Apple 芯片 Mac 或 Windows x64 的 ZIP，完整解压。
+1. 下载 [Windows x64 启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.14) 或 [Apple 芯片 Mac 启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.13)，完整解压。
 2. Mac 双击 `Start-BuildingScore.command`。Windows 双击 `Start-BuildingScore.cmd`。启动时保留终端窗口。
 3. 第一次打开需要联网。出现安装提示时按回车，程序下载依赖与模型，完成后会在默认浏览器中打开 BuildingScore。也可以输入 N 先体验曲库。
 4. 点击「上传建筑照片」，选择主体清楚的 JPG、PNG 或 WebP。等画面显示演奏构件后，点击播放。「播放位置」可展开构件分谱。
@@ -14,6 +14,8 @@
 | Windows | Windows 10/11 x64，Intel 或 AMD 64 位处理器 | 模型约 0.85 GB，另有 Python 和依赖 | Grounding DINO 定位构件，SAM 2.1 分割，使用 CPU |
 
 建议有 16 GB 内存和 6 GB 可用磁盘空间。Windows CPU 识别耗时随电脑性能和照片变化。两版使用同一套编曲与动画，识别件数和名称可能不同。如果 Windows 提示缺少运行库，安装 [Microsoft Visual C++ x64 运行库](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 后重试。
+
+Windows 0.9.14 会按构件类型分组识别。遇到小构件较多的照片，系统会在整体扫描后放大局部，合并重复轮廓并筛掉明显的背景掩膜。补查会增加 CPU 用时。已有的模型和依赖可继续使用。
 
 各平台的安装文件存放在用户目录。Mac 为 `~/Library/Application Support/BuildingScore`，Windows 为 `%LOCALAPPDATA%\BuildingScore`。首次安装中断后可再次双击。模型准备好后，上传和生成在使用者的电脑上运行，可以断网。在线分享会在用户点击发布后上传视频。
 

@@ -79,12 +79,46 @@ def wait_for_server(process, log, backend):
     raise RuntimeError(f"Launcher did not open the local server\n{output}")
 
 
-def verify_browser(url, source, directory, backend, browser_channel):
-    with Image.open(source / "BuildingScore_v03/assets/temple.jpg") as image:
-        photo = directory / "new-building.png"
+def upload_piece(page, source, directory, name, backend, minimum, expected):
+    with Image.open(source / "BuildingScore_v03/assets" / (name + ".jpg")) as image:
+        photo = directory / (name + "-upload.png")
         metadata = PngInfo()
         metadata.add_text("BuildingScore upload test", str(time.time_ns()))
         image.convert("RGB").resize((960, round(960 * image.height / image.width))).save(photo, pnginfo=metadata)
+    page.evaluate("delete window.analysisResults['/api/analyze']")
+    page.locator("#photo").set_input_files(photo)
+    reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=320_000).json_value()
+    assert reply["ok"], reply["data"]
+    result = reply["data"]
+    building = result["building"]
+    parts = building["components"]
+    assert not result["cached"] and not result.get("reference", {}).get("exact")
+    assert building["analysis"]["backend"] == backend
+    assert len(parts) >= minimum, (name, len(parts), result["report"])
+    types = {p["semanticLabel"] for p in parts}
+    assert expected <= types, (name, types)
+    assert all(p["provenance"]["backend"] == backend and len(p["polygon"]) >= 3 for p in parts)
+    page.wait_for_function("n=>document.querySelector('#count').textContent.includes(n+' 个演奏构件')",
+                           arg=len(parts), timeout=25_000)
+    if not page.locator("#listenPosition").evaluate("element=>element.open"):
+        page.locator("#listenPosition summary").click()
+    lanes = page.locator("#trackRows .lane").evaluate_all("""rows=>rows.map(lane=>
+        [...lane.querySelectorAll('i')].map(note=>[parseFloat(note.style.left),parseFloat(note.style.width)]))""")
+    assert len(lanes) == len(parts), (name, len(parts), len(lanes))
+    peak = max(sum(any(left <= i/2 < left+width for left,width in lane) for lane in lanes) for i in range(200))
+    assert peak >= min(3, minimum), (name, peak)
+    page.locator("#perform").click()
+    page.wait_for_function("()=>+document.querySelector('#listenSeek').value>.4 && window.scoreLevel?.()>.00001",
+                           timeout=15_000)
+    frame = page.locator("#view").evaluate("canvas=>canvas.toDataURL()")
+    page.wait_for_function("prior=>document.querySelector('#view').toDataURL()!==prior", arg=frame,
+                           timeout=10_000)
+    page.locator("#perform").click()
+    print(f"{name}: {len(parts)} components, {peak} simultaneous tracks, "
+          f"{building['analysis']['seconds']:.1f}s inference, audible playback and moving canvas", flush=True)
+
+
+def verify_browser(url, source, directory, backend, browser_channel):
     start = time.monotonic()
     with sync_playwright() as automation:
         browser = automation.chromium.launch(channel=browser_channel, headless=True)
@@ -97,28 +131,9 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page.add_init_script(AUDIO_PROBE)
         page.goto(url + "/?mode=listen")
         page.wait_for_selector("#perform:enabled")
-        page.locator("#photo").set_input_files(photo)
-        reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=320_000).json_value()
-        result = reply["data"]
-        assert reply["ok"], result
-        building = result["building"]
-        assert not result["cached"]
-        assert not result.get("reference", {}).get("exact")
-        assert building["analysis"]["backend"] == backend
-        parts = building["components"]
-        assert len(parts) >= 3, result["report"]
-        assert all(p["provenance"]["backend"] == backend and len(p["polygon"]) >= 3 for p in parts)
-        page.wait_for_function("n=>document.querySelector('#count').textContent.includes(n+' 个演奏构件')",
-                               arg=len(parts), timeout=25_000)
-        page.locator("#perform").click()
-        page.wait_for_function("()=>+document.querySelector('#listenSeek').value>.4 && window.scoreLevel?.()>.00001",
-                               timeout=15_000)
-        frame = page.locator("#view").evaluate("canvas=>canvas.toDataURL()")
-        page.wait_for_function("prior=>document.querySelector('#view').toDataURL()!==prior", arg=frame,
-                               timeout=10_000)
-        print(f"{backend}: {len(parts)} segmented components, "
-              f"{building['analysis']['seconds']:.1f}s inference, audible playback and moving canvas", flush=True)
-        page.locator("#perform").click()
+        cpu = backend == "grounding-dino-sam2"
+        upload_piece(page, source, directory, "temple", backend, 8 if cpu else 3,
+                     {"roof", "staircase"} if cpu else set())
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
         if backend == "grounding-dino-sam2":
@@ -127,6 +142,10 @@ def verify_browser(url, source, directory, backend, browser_channel):
         manual = page.wait_for_function("()=>window.analysisResults['/api/segment']", timeout=620_000).json_value()
         assert manual["ok"], manual["data"]
         assert manual["data"]["building"]["components"], "Manual prompt returned no masks"
+        if cpu:
+            page.locator("#listenMode").click()
+            upload_piece(page, source, directory, "colosseum", backend, 12, {"arch"})
+            upload_piece(page, source, directory, "fallingwater", backend, 12, {"window"})
         assert not errors and not external, (errors, external)
         browser.close()
     print(f"Fresh upload and prompt refinement completed in {time.monotonic() - start:.1f}s", flush=True)

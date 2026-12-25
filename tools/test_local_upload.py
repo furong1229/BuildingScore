@@ -102,6 +102,8 @@ def upload_piece(page, source, directory, name, backend, minimum, expected):
                            arg=len(parts), timeout=25_000)
     if not page.locator("#listenPosition").evaluate("element=>element.open"):
         page.locator("#listenPosition summary").click()
+    page.wait_for_function("n=>document.querySelectorAll('#trackRows .lane').length===n",
+                           arg=len(parts), timeout=10_000)
     lanes = page.locator("#trackRows .lane").evaluate_all("""rows=>rows.map(lane=>
         [...lane.querySelectorAll('i')].map(note=>[parseFloat(note.style.left),parseFloat(note.style.width)]))""")
     assert len(lanes) == len(parts), (name, len(parts), len(lanes))

@@ -127,6 +127,7 @@ export function componentDetail(c){
   [/stone balustrade/,'railing','石栏杆','围护系统'],
   [/balustrade|railing/,'railing','栏杆','围护系统'],
   [/bracket|dougong/,'bracket','斗拱候选','檐下木构'],
+  [/^frieze$/,'beam','装饰带','檐下装饰'],
   [/beam/,'beam','梁枋候选','梁枋系统'],
   [/finial/,'finial','顶部饰件','屋顶系统'],
   [/mullion/,'frame','窗梃','立面分格'],
@@ -171,7 +172,7 @@ export function componentHierarchy(components){
 // Pitch and timing remain entirely in the structural score.
 export function componentTimbre(component,style='neutral'){
  const name=(component.semanticLabel||component.label||'').toLowerCase(),g=arrangementGeometry(component);
- const kind=Object.hasOwn(extendedParts,name)?extendedParts[name][0]:/arch/.test(name)?'door':/signboard/.test(name)?'panel':/concrete slab/.test(name)?'beam':/balcony|terrace|stone wall|^wall$/.test(name)?'base':/curved facade|metal wall|building facade|glass facade/.test(name)?'panel':/railing|balustrade/.test(name)?'railing':/window frame|mullion/.test(name)?'frame':/glass panel|facade panel/.test(name)?'panel':/bracket|dougong/.test(name)?'bracket':/beam/.test(name)?'beam':/finial/.test(name)?'finial':/roof|eave|dome/.test(name)?'roof':/window/.test(name)?'window':/column|pillar/.test(name)?'column':/stair|platform|base/.test(name)?'base':/door|gate/.test(name)?'door':g.h>g.w*1.6?'column':g.w>g.h*2?'base':'detail';
+ const kind=Object.hasOwn(extendedParts,name)?extendedParts[name][0]:/arch/.test(name)?'door':/signboard/.test(name)?'panel':/concrete slab/.test(name)?'beam':/balcony|terrace|stone wall|^wall$/.test(name)?'base':/curved facade|metal wall|building facade|glass facade/.test(name)?'panel':/railing|balustrade/.test(name)?'railing':/window frame|mullion/.test(name)?'frame':/glass panel|facade panel/.test(name)?'panel':/bracket|dougong/.test(name)?'bracket':/beam|frieze/.test(name)?'beam':/finial/.test(name)?'finial':/roof|eave|dome/.test(name)?'roof':/window/.test(name)?'window':/column|pillar/.test(name)?'column':/stair|platform|base/.test(name)?'base':/door|gate/.test(name)?'door':g.h>g.w*1.6?'column':g.w>g.h*2?'base':'detail';
  const palettes={china:{roof:'flute',window:'pluck',column:'bell',base:'sine',door:'organ',detail:'bell'},europe:{roof:'organ',window:'bell',column:'strings',base:'sine',door:'reed',detail:'pluck'},arab:{roof:'reed',window:'qanun',column:'oud',base:'sine',door:'organ',detail:'bell'},modern:{roof:'triangle',window:'square',column:'sawtooth',base:'sine',door:'triangle',detail:'square'},neutral:{roof:'sine',window:'triangle',column:'square',base:'sine',door:'triangle',detail:'square'}};
  const names={roof:'屋面',window:'窗',column:'柱',base:'基座',door:'门',detail:'构件'};
  const detailVoices={china:{railing:'triangle',frame:'pluck',panel:'pluck',bracket:'wood',beam:'pluck',finial:'bell'},

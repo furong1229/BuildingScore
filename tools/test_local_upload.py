@@ -15,9 +15,10 @@ from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
 PHOTOS = {
-    "temple": (8, {"roof", "staircase"}),
-    "colosseum": (12, {"arch"}),
-    "fallingwater": (12, {"window"}),
+    "temple": (21, {"roof", "staircase", "stone balustrade", "signboard", "finial"}, 7),
+    "temple-full": (24, {"roof", "staircase", "stone balustrade", "signboard", "finial"}, 7),
+    "colosseum": (12, {"arch"}, 3),
+    "fallingwater": (12, {"window"}, 3),
 }
 
 AUDIO_PROBE = """
@@ -49,9 +50,12 @@ window.AudioContext = class extends Audio {
 """
 
 
-def launcher_command():
+def launcher_command(package, backend):
     if os.name == "nt":
         return ["cmd.exe", "/d", "/c", "Start-BuildingScore.cmd"]
+    sam3 = "Start-BuildingScore-SAM3.command"
+    if backend == "sam3-mlx" and (package / sam3).is_file():
+        return ["./" + sam3]
     return ["./Start-BuildingScore.command"]
 
 
@@ -91,12 +95,15 @@ def prepare_photos(source, directory, stamp=None):
     if stamp is not None:
         metadata.add_text("BuildingScore upload test", str(stamp))
     for name in PHOTOS:
-        with Image.open(source / "BuildingScore_v03/assets" / (name + ".jpg")) as image:
-            size = (960, round(960 * image.height / image.width))
-            image.convert("RGB").resize(size).save(directory / (name + ".png"), pnginfo=metadata)
+        asset = name.removesuffix("-full")
+        with Image.open(source / "BuildingScore_v03/assets" / (asset + ".jpg")) as image:
+            photo = image.convert("RGB")
+            if name == asset:
+                photo = photo.resize((960, round(960 * image.height / image.width)))
+            photo.save(directory / (name + ".png"), pnginfo=metadata)
 
 
-def upload_piece(page, photo, backend, minimum, expected, record):
+def upload_piece(page, photo, backend, minimum, expected, minimum_peak, record):
     name = photo.stem
     page.evaluate("delete window.analysisResults['/api/analyze']")
     page.locator("#photo").set_input_files(photo)
@@ -121,7 +128,7 @@ def upload_piece(page, photo, backend, minimum, expected, record):
         [...lane.querySelectorAll('i')].map(note=>[parseFloat(note.style.left),parseFloat(note.style.width)]))""")
     assert len(lanes) == len(parts), (name, len(parts), len(lanes))
     peak = max(sum(any(left <= i/2 < left+width for left,width in lane) for lane in lanes) for i in range(200))
-    assert peak >= min(3, minimum), (name, peak)
+    assert peak >= minimum_peak, (name, peak)
     page.locator("#perform").click()
     page.wait_for_function("()=>+document.querySelector('#listenSeek').value>.4 && window.scoreLevel?.()>.00001",
                            timeout=15_000)
@@ -163,7 +170,7 @@ def verify_browser(url, photos, backend, browser_channel, record):
         page.goto(url + "/?mode=listen")
         page.wait_for_selector("#perform:enabled")
         cpu = backend == "grounding-dino-sam2"
-        minima = PHOTOS["temple"] if cpu else (3, set())
+        minima = PHOTOS["temple"] if cpu else (3, set(), 3)
         results["temple"] = upload_piece(page, photos / "temple.png", backend, *minima, record)
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
@@ -175,7 +182,7 @@ def verify_browser(url, photos, backend, browser_channel, record):
         assert manual["data"]["building"]["components"], "Manual prompt returned no masks"
         if cpu:
             page.locator("#listenMode").click()
-            for name in ("colosseum", "fallingwater"):
+            for name in ("temple-full", "colosseum", "fallingwater"):
                 results[name] = upload_piece(page, photos / (name + ".png"), backend, *PHOTOS[name], record)
         assert not errors and not external, (errors, external)
         browser.close()
@@ -193,7 +200,7 @@ def main():
     parser.add_argument("--report", type=Path, help="Save detected components and the exported score.")
     args = parser.parse_args()
     package = args.package.resolve()
-    command = launcher_command()
+    command = launcher_command(package, args.backend)
     if args.install:
         subprocess.run(command + ["--prepare"], cwd=package, check=True, timeout=1200)
     env = dict(os.environ, UV_OFFLINE="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUTF8="1")

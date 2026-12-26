@@ -4,7 +4,7 @@
 
 BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器起音时，白色线条沿照片中的构件展开。点开分谱，可以找到每个声音的位置、音区和音乐职能。
 
-**[下载 Windows 和 Mac 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.15)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
+**[下载 Windows 和 Mac 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.16)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
 
 ![天坛祈年殿正在演奏。左侧照片中的构件标注对应右侧播放器的当前声部。](docs/player.png)
 
@@ -31,10 +31,10 @@ BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器�
 
 | 下载 | 解压后双击 | 照片识别 |
 | --- | --- | --- |
-| [Apple 芯片 Mac](https://github.com/furong1229/BuildingScore/releases/download/v0.9.15/BuildingScore-v0.9.15-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
-| [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.15/BuildingScore-v0.9.15-Windows-x64.zip) | `Start-BuildingScore.cmd` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
+| [Apple 芯片 Mac](https://github.com/furong1229/BuildingScore/releases/download/v0.9.16/BuildingScore-v0.9.16-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
+| [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.16/BuildingScore-v0.9.16-Windows-x64.zip) | `Start-BuildingScore.cmd` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
 
-两个启动包共用同一版识别模型、筛选参数、配器建议和动画。用同一个照片文件与默认设置复测时，构件和谱面应相近，生成时间取决于电脑。Windows 启动器会复用已经下载的这套模型。曾安装 Mac 0.9.13 的用户首次使用新版时会下载约 0.85 GB 的模型。
+两个启动包默认共用识别、配器建议、排谱和动画。模型检测到层叠屋面和前方台阶时，会放大屋顶、入口和楼梯两侧的台基，查找整图扫描容易遗漏的构件。升级时可复用已下载的同一套模型。Apple 芯片 Mac 的下载包还带有 `Start-BuildingScore-SAM3.command`，双击即可沿用原来的 SAM 3 精细识别。
 
 也可以从源码启动曲库。在仓库根目录运行以下命令。
 

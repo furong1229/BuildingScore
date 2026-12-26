@@ -40,7 +40,7 @@ def analysis_command(auto, prompts, threshold):
     if BACKEND == 'cpu':
         script = 'segment_cpu.py'
         args = ['--models', str(MODEL_ROOT)]
-        revision = 'cpu-3'
+        revision = 'cpu-4'
     else:
         script = 'building_analysis.py' if auto else 'segment_mlx.py'
         args = ['--checkpoint', str(MODELS['mlx'][0].folder(MODEL_ROOT) / 'model.safetensors')]

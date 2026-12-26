@@ -11,7 +11,7 @@ import sys
 PROJECT = Path(__file__).resolve().parents[1]
 APP = PROJECT / "BuildingScore_v03"
 sys.path.insert(0, str(APP))
-from local_models import MODELS, data_path, default_backend, model_path
+from local_models import DEFAULT_BACKEND, MODELS, data_path, model_path
 
 
 @contextmanager
@@ -59,7 +59,7 @@ def install_environment(uv, backend, requirements, directory, python):
 def launch(args):
     if sys.platform == "win32" and platform.machine().lower() not in {"amd64", "x86_64"}:
         raise RuntimeError("Windows 启动包需要 x64（Intel 或 AMD）环境。")
-    if args.backend == "mlx" and default_backend() != "mlx":
+    if args.backend == "mlx" and (sys.platform != "darwin" or platform.machine() != "arm64"):
         raise RuntimeError("SAM 3 MLX 需要 Apple 芯片 Mac。")
 
     os.environ["BUILDINGSCORE_BACKEND"] = args.backend
@@ -111,7 +111,7 @@ def launch(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uv", required=True)
-    parser.add_argument("--backend", choices=MODELS, default=default_backend())
+    parser.add_argument("--backend", choices=MODELS, default=DEFAULT_BACKEND)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--prepare", action="store_true", help="Install dependencies and models, then exit.")
     modes.add_argument("--catalog-only", action="store_true", help="Start the library with no recognition setup.")

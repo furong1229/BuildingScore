@@ -1,5 +1,6 @@
 """Run the extracted launcher, upload fresh image bytes, and verify browser sound."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,12 @@ from urllib.request import urlopen
 
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
-from playwright.sync_api import sync_playwright
+
+PHOTOS = {
+    "temple": (8, {"roof", "staircase"}),
+    "colosseum": (12, {"arch"}),
+    "fallingwater": (12, {"window"}),
+}
 
 AUDIO_PROBE = """
 const originalFetch = window.fetch;
@@ -79,12 +85,19 @@ def wait_for_server(process, log, backend):
     raise RuntimeError(f"Launcher did not open the local server\n{output}")
 
 
-def upload_piece(page, source, directory, name, backend, minimum, expected):
-    with Image.open(source / "BuildingScore_v03/assets" / (name + ".jpg")) as image:
-        photo = directory / (name + "-upload.png")
-        metadata = PngInfo()
-        metadata.add_text("BuildingScore upload test", str(time.time_ns()))
-        image.convert("RGB").resize((960, round(960 * image.height / image.width))).save(photo, pnginfo=metadata)
+def prepare_photos(source, directory, stamp=None):
+    directory.mkdir(parents=True, exist_ok=True)
+    metadata = PngInfo()
+    if stamp is not None:
+        metadata.add_text("BuildingScore upload test", str(stamp))
+    for name in PHOTOS:
+        with Image.open(source / "BuildingScore_v03/assets" / (name + ".jpg")) as image:
+            size = (960, round(960 * image.height / image.width))
+            image.convert("RGB").resize(size).save(directory / (name + ".png"), pnginfo=metadata)
+
+
+def upload_piece(page, photo, backend, minimum, expected, record):
+    name = photo.stem
     page.evaluate("delete window.analysisResults['/api/analyze']")
     page.locator("#photo").set_input_files(photo)
     reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=320_000).json_value()
@@ -118,10 +131,26 @@ def upload_piece(page, source, directory, name, backend, minimum, expected):
     page.locator("#perform").click()
     print(f"{name}: {len(parts)} components, {peak} simultaneous tracks, "
           f"{building['analysis']['seconds']:.1f}s inference, audible playback and moving canvas", flush=True)
+    if record:
+        with page.expect_download() as download:
+            page.locator("#events").evaluate("button=>button.click()")
+        score = json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
+        return {
+            "photoSha256": hashlib.sha256(photo.read_bytes()).hexdigest(),
+            "imageId": building["imageId"],
+            "analysis": building["analysis"],
+            "reference": result.get("reference"),
+            "components": parts,
+            "peak": peak,
+            "score": score,
+        }
 
 
-def verify_browser(url, source, directory, backend, browser_channel):
+def verify_browser(url, photos, backend, browser_channel, record):
+    from playwright.sync_api import sync_playwright
+
     start = time.monotonic()
+    results = {}
     with sync_playwright() as automation:
         browser = automation.chromium.launch(channel=browser_channel, headless=True)
         page = browser.new_page(viewport={"width": 1420, "height": 940}, service_workers="block")
@@ -134,8 +163,8 @@ def verify_browser(url, source, directory, backend, browser_channel):
         page.goto(url + "/?mode=listen")
         page.wait_for_selector("#perform:enabled")
         cpu = backend == "grounding-dino-sam2"
-        upload_piece(page, source, directory, "temple", backend, 8 if cpu else 3,
-                     {"roof", "staircase"} if cpu else set())
+        minima = PHOTOS["temple"] if cpu else (3, set())
+        results["temple"] = upload_piece(page, photos / "temple.png", backend, *minima, record)
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
         if backend == "grounding-dino-sam2":
@@ -146,11 +175,12 @@ def verify_browser(url, source, directory, backend, browser_channel):
         assert manual["data"]["building"]["components"], "Manual prompt returned no masks"
         if cpu:
             page.locator("#listenMode").click()
-            upload_piece(page, source, directory, "colosseum", backend, 12, {"arch"})
-            upload_piece(page, source, directory, "fallingwater", backend, 12, {"window"})
+            for name in ("colosseum", "fallingwater"):
+                results[name] = upload_piece(page, photos / (name + ".png"), backend, *PHOTOS[name], record)
         assert not errors and not external, (errors, external)
         browser.close()
     print(f"Fresh upload and prompt refinement completed in {time.monotonic() - start:.1f}s", flush=True)
+    return results
 
 
 def main():
@@ -159,6 +189,8 @@ def main():
     parser.add_argument("--backend", required=True, choices=["sam3-mlx", "grounding-dino-sam2"])
     parser.add_argument("--browser", default="chrome")
     parser.add_argument("--install", action="store_true")
+    parser.add_argument("--photos", type=Path, help="Use identical PNG fixtures on both platforms.")
+    parser.add_argument("--report", type=Path, help="Save detected components and the exported score.")
     args = parser.parse_args()
     package = args.package.resolve()
     command = launcher_command()
@@ -168,6 +200,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="buildingscore-launch-") as tmp:
         directory = Path(tmp)
         log = directory / "server.log"
+        photos = args.photos or directory
+        if args.photos is None:
+            prepare_photos(package, photos, time.time_ns())
         with log.open("wb") as output:
             process = subprocess.Popen(
                 command + ["--no-browser"], cwd=package, env=env, stdin=subprocess.DEVNULL,
@@ -176,7 +211,9 @@ def main():
             )
             try:
                 url = wait_for_server(process, log, args.backend)
-                verify_browser(url, package, directory, args.backend, args.browser)
+                results = verify_browser(url, photos, args.backend, args.browser, args.report is not None)
+                if args.report:
+                    args.report.write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
             except Exception:
                 print(log.read_text(encoding="utf-8", errors="replace"), flush=True)
                 raise

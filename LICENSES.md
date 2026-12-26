@@ -82,7 +82,7 @@
 
 [本地适配器](https://github.com/MedMLX/sam3-mlx) 与 [SAM 3](https://github.com/facebookresearch/sam3) 单独安装。仓库不分发模型权重。使用前请查阅上游条款。
 
-Windows 识别使用 [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny) 和 [SAM 2.1 Hiera Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny)，模型页均列出 Apache 2.0 许可。首次运行从各自的模型仓库下载安装。启动包装入了 [uv](https://github.com/astral-sh/uv/tree/0.14.0)，随包提供其许可文件。
+两个启动包默认使用 Grounding DINO Tiny 与 SAM 2.1 Hiera Tiny。模型页均列出 Apache 2.0 许可，首次运行从各自的模型仓库下载安装。启动包附有 uv 及其许可文件。[Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny) · [SAM 2.1 Hiera Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny) · [uv](https://github.com/astral-sh/uv/tree/0.14.0)
 
 四个本地采样来自 Versilian Studios LLC / VCSL contributors，CC0。详见 [采样清单](BuildingScore_v03/assets/samples/manifest.json) 和 [原始许可](BuildingScore_v03/assets/samples/LICENSE.txt)。
 

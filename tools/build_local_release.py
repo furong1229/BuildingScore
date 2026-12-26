@@ -10,7 +10,7 @@ from urllib.request import urlopen
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-VERSION = "0.9.14"
+VERSION = "0.9.15"
 UV_VERSION = "0.14.0"
 UV_URL = f"https://github.com/astral-sh/uv/releases/download/{UV_VERSION}"
 TARGETS = {

@@ -13,11 +13,11 @@ import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-from local_models import BACKEND_LABELS, MODELS, data_path, default_backend, model_path
+from local_models import BACKEND_LABELS, DEFAULT_BACKEND, MODELS, data_path, model_path
 
 ROOT=Path(__file__).resolve().parent
 LOCK=threading.Lock()
-BACKEND = os.environ.get('BUILDINGSCORE_BACKEND', default_backend())
+BACKEND = os.environ.get('BUILDINGSCORE_BACKEND', DEFAULT_BACKEND)
 MODEL_ROOT = model_path(BACKEND)
 CACHE = data_path() / 'segmentation'
 os.environ.setdefault('HF_HOME', str(data_path() / 'huggingface'))

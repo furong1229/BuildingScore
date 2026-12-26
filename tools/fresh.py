@@ -7,6 +7,7 @@ from http.server import ThreadingHTTPServer
 import platform
 root=Path(__file__).resolve().parents[1]
 app=root/'BuildingScore_v03'
+os.environ['BUILDINGSCORE_BACKEND']='mlx'
 os.environ.setdefault("MEDMLX_ASSET_CACHE",str(root/'.cache/models'))
 os.environ['HF_HUB_OFFLINE']='1'
 if not (Path(os.environ['MEDMLX_ASSET_CACHE'])/'sam3/mlx-community--sam3-image/model.safetensors').is_file(): raise SystemExit('需要先配置已授权的 SAM 3 MLX 权重')

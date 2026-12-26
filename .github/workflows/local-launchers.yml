@@ -1,0 +1,105 @@
+name: Compare Mac and Windows local launchers
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/local-launch]
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - run: |
+          python -m pip install Pillow==12.2.0
+          python tools/check_local_parity.py photos "$RUNNER_TEMP/photos"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: comparison-photos
+          path: ${{ runner.temp }}/photos
+          if-no-files-found: error
+          retention-days: 7
+  launch:
+    needs: photos
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: windows-latest
+            target: Windows-x64
+            browser: msedge
+          - platform: mac
+            runner: macos-15
+            target: macOS-AppleSilicon
+            browser: chrome
+    name: Test local uploads on ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: comparison-photos
+          path: ${{ runner.temp }}/photos
+      - name: Build and extract the download
+        shell: pwsh
+        env:
+          BS_TARGET: ${{ matrix.target }}
+        run: |
+          $archives = Join-Path $env:RUNNER_TEMP "bs-zip"
+          $unpacked = Join-Path $env:RUNNER_TEMP "BuildingScore Test"
+          python tools/build_local_release.py --target $env:BS_TARGET --out $archives
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $zip = Get-ChildItem $archives -Filter "*.zip" | Select-Object -First 1
+          if ($IsWindows) { Expand-Archive $zip.FullName $unpacked }
+          else { ditto -x -k $zip.FullName $unpacked }
+      - name: Install models and verify scores, sound and animation
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+          BS_BROWSER: ${{ matrix.browser }}
+          BS_PLATFORM: ${{ matrix.platform }}
+        run: |
+          python -m pip install playwright==1.65.3 Pillow==12.2.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $package = Get-ChildItem (Join-Path $env:RUNNER_TEMP "BuildingScore Test") -Directory | Select-Object -First 1
+          $env:BUILDINGSCORE_DATA_DIR = Join-Path $env:RUNNER_TEMP "BuildingScore Data"
+          $photos = Join-Path $env:RUNNER_TEMP "photos"
+          $report = Join-Path $env:RUNNER_TEMP "$($env:BS_PLATFORM).json"
+          python tools/test_local_upload.py $package.FullName --backend grounding-dino-sam2 --browser $env:BS_BROWSER --install --photos $photos --report $report
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: results-${{ matrix.platform }}
+          path: ${{ runner.temp }}/${{ matrix.platform }}.json
+          if-no-files-found: error
+          retention-days: 7
+  compare:
+    needs: launch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: results-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/results
+      - run: |
+          python -m pip install Pillow==12.2.0
+          python tools/check_local_parity.py compare "$RUNNER_TEMP/results/mac.json" "$RUNNER_TEMP/results/windows.json"

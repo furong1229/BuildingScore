@@ -2,8 +2,6 @@
 from dataclasses import dataclass
 import os
 from pathlib import Path
-import platform
-import sys
 
 PROJECT = Path(__file__).resolve().parent.parent
 
@@ -50,10 +48,7 @@ SAM2_MODEL = Model(
 )
 MODELS = {"mlx": (MLX_MODEL,), "cpu": (DINO_MODEL, SAM2_MODEL)}
 BACKEND_LABELS = {"mlx": "sam3-mlx", "cpu": "grounding-dino-sam2"}
-
-
-def default_backend() -> str:
-    return "mlx" if sys.platform == "darwin" and platform.machine() == "arm64" else "cpu"
+DEFAULT_BACKEND = "cpu"
 
 
 def data_path() -> Path:

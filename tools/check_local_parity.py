@@ -32,8 +32,11 @@ def pair_components(left, right):
             if not overlap:
                 continue
             union = ImageChops.logical_or(left_masks[a_id], right_masks[b_id]).histogram()[255]
-            if overlap / union >= .80:
-                pairs.append((overlap / union, a_id, b_id))
+            iou = overlap / union
+            same_layout = a.get("layoutBounds") is not None and a["layoutBounds"] == b.get("layoutBounds")
+            # A narrow railing can lose edge pixels with its detected position unchanged.
+            if iou >= .80 or (same_layout and iou >= .75):
+                pairs.append((iou, a_id, b_id))
     matched, used = {}, set()
     similarities = []
     for similarity, a_id, b_id in sorted(pairs, reverse=True):

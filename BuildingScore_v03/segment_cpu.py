@@ -17,7 +17,7 @@ from local_models import BACKEND_LABELS, DINO_MODEL, SAM2_MODEL
 from segment_mlx import PROMPTS, convert
 
 BACKEND = BACKEND_LABELS["cpu"]
-VERSION = "2"
+VERSION = "3"
 SCENE = {
     "building": "building", "person": "person", "tree": "tree",
     "water": "water", "waterfall": "waterfall", "barrier": "barricade",
@@ -294,7 +294,12 @@ def segment_candidates(image, root, candidates, threshold, automatic):
                 part = convert(mask, role, f"cpu-{offset + i}", candidate.label)
                 if part is None:
                     continue
+                # The detector provides the layout of the score. The pixel mask
+                # provides the path to draw, including the visible irregularities.
+                layout_bounds = [round(128 * edge / dimension) / 128 for edge, dimension in
+                                 zip(candidate.box, (image.width, image.height) * 2)]
                 part.update(semanticLabel=candidate.label, confidence=candidate.score, reviewStatus="unreviewed",
+                            layoutBounds=layout_bounds,
                             provenance={"backend": BACKEND, "version": VERSION, "prompt": candidate.phrase,
                                         "threshold": threshold, "detectorScore": candidate.score,
                                         "maskScore": mask_quality, "stage": candidate.stage})

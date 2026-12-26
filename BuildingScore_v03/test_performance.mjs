@@ -90,4 +90,19 @@ for(const count of [1,2]){
   assert.equal(ending.length,count,'the ending works without an additional melody voice');
   assert.equal(Math.max(...ending.map(e=>e.beat+e.duration)),PERFORMANCE_BEATS);
 }
+function detectedPart(id,label,role,x,y,shift=0){
+  const layoutBounds=[x-.03,y-.03,x+.03,y+.03];
+  const [left,top,right,bottom]=layoutBounds;
+  return {id,label,role,layoutBounds,polygon:[[left+shift,top],[right+shift,top],[right+shift,bottom],[left+shift,bottom]],
+    path:[[left+shift,y],[right+shift,y]]};
+}
+const windowPart=detectedPart('window','window','pulse',.215,.48);
+const roofPart=detectedPart('roof','roof','melody',.51,.27);
+const balcony=shift=>detectedPart('terrace','terrace','bass',.221,.75,shift);
+const schedule=events=>events.map(e=>[e.componentId,e.beat,e.duration,e.degree,e.layer,e.order,e.register]);
+const beforeShift=composePerformance([windowPart,roofPart,balcony(0)],{style:'europe'});
+const afterShift=composePerformance([windowPart,roofPart,balcony(-.014)],{style:'europe'});
+assert.deepEqual(schedule(beforeShift),schedule(afterShift),'mask edge jitter does not reorder the score');
+assert.notDeepEqual(beforeShift.find(e=>e.componentId==='terrace').path,afterShift.find(e=>e.componentId==='terrace').path,
+  'the score keeps the detected drawing path');
 console.log('PASS: continuous 57.6s score, settled cadence, fading lines and full-view ending across 12 buildings and sparse inputs');

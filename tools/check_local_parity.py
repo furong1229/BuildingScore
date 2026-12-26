@@ -32,7 +32,7 @@ def pair_components(left, right):
             if not overlap:
                 continue
             union = ImageChops.logical_or(left_masks[a_id], right_masks[b_id]).histogram()[255]
-            if overlap / union >= .85:
+            if overlap / union >= .80:
                 pairs.append((overlap / union, a_id, b_id))
     matched, used = {}, set()
     similarities = []
@@ -64,6 +64,8 @@ def compare(mac, win):
         a, b = left["components"], right["components"]
         mapping, similarities = pair_components(a, b)
         assert len(mapping) >= .95 * max(len(a), len(b)), (name, "component coverage", len(mapping), len(a), len(b))
+        average = sum(similarities) / len(similarities)
+        assert average >= .95, (name, "component alignment", average)
         assert abs(left["peak"] - right["peak"]) <= 1, (name, "different ensemble size")
         a_score, b_score = left["score"], right["score"]
         for key in ("style", "bpm", "beats", "density", "lockScale"):
@@ -74,7 +76,7 @@ def compare(mac, win):
         same = sum((a_notes & b_notes).values()) / max(count_a, count_b)
         assert same >= .95, (name, "different score", same, count_a, count_b)
         print(f"{name}: {len(a)}/{len(b)} components, {len(mapping)} matched, "
-              f"mean contour IoU {sum(similarities) / len(similarities):.2%}, "
+              f"mean contour IoU {average:.2%}, "
               f"{count_a}/{count_b} notes, {same:.2%} agreement, "
               f"{left['peak']}/{right['peak']} simultaneous tracks, {a_score['style']}", flush=True)
 

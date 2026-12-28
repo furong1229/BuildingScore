@@ -1,12 +1,37 @@
 """Compare the real browser outputs of the two local downloads."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
 from test_local_upload import PHOTOS, prepare_photos
+
+
+def check_original_trial(result):
+    """Guard against both defaults agreeing on an equally degraded result.
+
+    These fingerprints come from the 960-wide Mac trial's browser export.
+    They are only used in the test harness and cannot supply any detections.
+    """
+    def digest(rows):
+        data = json.dumps(sorted(rows), ensure_ascii=True, separators=(",", ":"))
+        return hashlib.sha256(data.encode()).hexdigest()
+
+    assert result["imageId"] == "e860e5afe5cd1d8a564875dcb52eea7d7dddb4088ec750c5f496e5677853e686", (
+        "The input pixels differ from the trial fixture")
+    parts = result["components"]
+    events = result["score"]["events"]
+    assert (len(parts), result["peak"], len(events)) == (29, 11, 348), "Original trial density changed"
+    strokes = digest((p["id"], p["semanticLabel"], p["role"], p["path"]) for p in parts)
+    music = digest((n["componentId"], n["midi"], n["timbre"]["instrument"], n["beat"], n["duration"])
+                   for n in events)
+    assert strokes == "06c399da519ff4b13946a6d24df70652074aef59e13a53914318423239611c6d", (
+        "Labels, roles or animation paths differ from the original trial", strokes)
+    assert music == "bfb38402e2d46702bbae5b933d28479de52f9e56d22e93be231fa4a1f61fbe6f", (
+        "Note assignment, instrument, pitch or timing differs from the original trial", music)
 
 
 def outline(part):
@@ -50,13 +75,15 @@ def pair_components(left, right):
 def notes(score, part_ids):
     return Counter(
         (part_ids.get(note["componentId"]), note["midi"], note["timbre"]["instrument"],
-         round(note["beat"], 3), round(note["duration"], 3))
+         note["beat"], note["duration"])
         for note in score["events"]
     )
 
 
 def compare(mac, win):
     assert mac.keys() == win.keys() == PHOTOS.keys(), "Both reports need the full photo set"
+    for report in (mac, win):
+        check_original_trial(report["temple"])
     for name, left in mac.items():
         right = win[name]
         assert left["photoSha256"] == right["photoSha256"], (name, "different upload files")

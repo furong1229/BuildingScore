@@ -4,7 +4,7 @@
 
 BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器起音时，白色线条沿照片中的构件展开。点开分谱，可以找到每个声音的位置、音区和音乐职能。
 
-**[下载 Windows 和 Mac 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.16)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
+**[下载 Windows 和 Mac 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.17)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
 
 ![天坛祈年殿正在演奏。左侧照片中的构件标注对应右侧播放器的当前声部。](docs/player.png)
 
@@ -31,10 +31,12 @@ BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器�
 
 | 下载 | 解压后双击 | 照片识别 |
 | --- | --- | --- |
-| [Apple 芯片 Mac](https://github.com/furong1229/BuildingScore/releases/download/v0.9.16/BuildingScore-v0.9.16-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
-| [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.16/BuildingScore-v0.9.16-Windows-x64.zip) | `Start-BuildingScore.cmd` | Grounding DINO + SAM 2.1，模型约 0.85 GB |
+| [Apple 芯片 Mac](https://github.com/furong1229/BuildingScore/releases/download/v0.9.17/BuildingScore-v0.9.17-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` | SAM 3，权重约 3.4 GB |
+| [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.17/BuildingScore-v0.9.17-Windows-x64.zip) | `Start-BuildingScore.cmd` | SAM 3，权重约 3.4 GB |
 
-两个启动包默认共用识别、配器建议、排谱和动画。模型检测到层叠屋面和前方台阶时，会放大屋顶、入口和楼梯两侧的台基，查找整图扫描容易遗漏的构件。升级时可复用已下载的同一套模型。Apple 芯片 Mac 的下载包还带有 `Start-BuildingScore-SAM3.command`，双击即可沿用原来的 SAM 3 精细识别。
+每个系统只有一个启动入口。两端都直接运行原试用版的 SAM 3 图像权重，使用同一套 PyTorch 全精度计算、构件筛选、配器、排谱和动画逻辑。普通 Windows x64 电脑可使用 CPU。首次安装需要下载约 3.4 GB 权重，已安装同一份权重的电脑可直接复用。此前只有 0.85 GB 模型的用户需要重新安装识别环境。
+
+上传照片会在本机重新识别。曲库作品保存了创作时的构件谱，部分作品经过人工校订。若要比较两台电脑，请在两边上传同一份原始文件，并保留相同的配器和演奏设置。[查看实测与限制](docs/experiments.md)
 
 也可以从源码启动曲库。在仓库根目录运行以下命令。
 
@@ -48,7 +50,7 @@ python3 BuildingScore_v03/server.py --port 8765
 
 ## 一张照片如何变成一份乐谱
 
-- [分割与复核](BuildingScore_v03/segment_cpu.py)　从照片中寻找主体、屋面、窗、柱和台阶，再按图像线索补查檐口、拱券与幕墙等。候选可逐一校正。
+- [分割与复核](BuildingScore_v03/building_analysis.py)　从照片中寻找主体、屋面、窗、柱和台阶，再根据屋面与立面的线索补查石栏杆、檐口、玻璃幕墙等。候选可逐一校正。
 - [结构与编曲](BuildingScore_v03/engine.mjs)　以可见位置、轮廓、重复和对称关系组织入场。低音和持续和声贯穿前景乐句，尾声回到主音。
 - [配器建议](BuildingScore_v03/style-match.mjs)　可信的相似建筑或可见构件组合引导系统推荐一套创作配器。用户可随时改选。中性对照只供主动比较。
 - [同步绘制](BuildingScore_v03/visual.mjs)　声音与画面共享时间轴和构件标识。每个构件拥有独立的运动路径，镜头在收尾时返回全景。

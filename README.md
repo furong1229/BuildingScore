@@ -6,6 +6,8 @@ BuildingScore 把可见的建筑构件编成一首约 58 秒的合奏。乐器�
 
 **[下载 Windows 和 Mac 一键启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.17)**　·　[在线体验](https://buildingscore-performance.zihao2219218631.chatgpt.site/)　·　[下载有声演奏](https://github.com/furong1229/BuildingScore/releases/download/v0.9.12/temple.mp4)
 
+> 在本机上传并识别建筑照片，建议配备 **16 GB 内存**，预留 **10 GB 磁盘空间**，无需独立显卡。首次安装需联网下载约 3.4 GB 的 SAM 3 模型及其他依赖。只想试听曲库时，可以跳过模型安装。[查看安装说明](docs/setup.md)
+
 ![天坛祈年殿正在演奏。左侧照片中的构件标注对应右侧播放器的当前声部。](docs/player.png)
 
 *图为原型实录。祈年殿摄影来自 [Fong Chen](https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG)，公有领域。*

@@ -1,4 +1,4 @@
-"""Paths and download pins for the two local recognition backends."""
+"""Shared SAM 3 checkpoint. Older model pins remain for offline research scripts."""
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -28,7 +28,7 @@ class Model:
             return False
 
 
-MLX_MODEL = Model(
+SAM3_MODEL = Model(
     "mlx-community/sam3-image", "b72a14d8127e17e6f2a3d2e075bbbf4307ba146e",
     "sam3/mlx-community--sam3-image", ("model.safetensors",),
     3402867661, "0ad4c3f42ecf706c4cda63cf58d621699491ed65012b3999284ea370984f7173",
@@ -46,16 +46,14 @@ SAM2_MODEL = Model(
     ("config.json", "preprocessor_config.json", "processor_config.json", "model.safetensors"),
     155908064, "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
 )
-MODELS = {"mlx": (MLX_MODEL,), "cpu": (DINO_MODEL, SAM2_MODEL)}
-BACKEND_LABELS = {"mlx": "sam3-mlx", "cpu": "grounding-dino-sam2"}
-DEFAULT_BACKEND = "cpu"
+BACKEND = "sam3-torch"
+ANALYSIS_REVISION = "sam3-image-fp32-1"
 
 
 def data_path() -> Path:
     return Path(os.environ.get("BUILDINGSCORE_DATA_DIR", PROJECT / ".cache")).expanduser().resolve()
 
 
-def model_path(backend: str) -> Path:
-    # Retain compatibility with a previously installed SAM 3 cache.
-    override = "MEDMLX_ASSET_CACHE" if backend == "mlx" else "BUILDINGSCORE_CPU_MODELS"
-    return Path(os.environ.get(override, data_path() / "models")).expanduser().resolve()
+def model_path() -> Path:
+    # Earlier releases installed the same image checkpoint under this path.
+    return Path(os.environ.get("MEDMLX_ASSET_CACHE", data_path() / "models")).expanduser().resolve()

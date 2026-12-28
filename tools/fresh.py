@@ -7,16 +7,16 @@ from http.server import ThreadingHTTPServer
 import platform
 root=Path(__file__).resolve().parents[1]
 app=root/'BuildingScore_v03'
-os.environ['BUILDINGSCORE_BACKEND']='mlx'
 os.environ.setdefault("MEDMLX_ASSET_CACHE",str(root/'.cache/models'))
 os.environ['HF_HUB_OFFLINE']='1'
-if not (Path(os.environ['MEDMLX_ASSET_CACHE'])/'sam3/mlx-community--sam3-image/model.safetensors').is_file(): raise SystemExit('需要先配置已授权的 SAM 3 MLX 权重')
+if not (Path(os.environ['MEDMLX_ASSET_CACHE'])/'sam3/mlx-community--sam3-image/model.safetensors').is_file(): raise SystemExit('需要先配置已授权的 SAM 3 权重')
 lib=json.loads((app/'assets/library-0911.json').read_text())
 res=[]
 with tempfile.TemporaryDirectory() as d:
     folder=Path(d)/'BuildingScore_v03'
     folder.mkdir()
     for f in app.glob('*.py'):shutil.copy(f,folder)
+    for f in app.glob('*.txt.gz'):shutil.copy(f,folder)
     (folder/'assets').symlink_to(app/'assets',target_is_directory=True)
     sys.path.insert(0,str(folder))
     import server
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as d:
             row={'id':i['id'],'name':i['name'],'saved':len(existing['components']),'source':existing.get('source'),'bytes':len(given)}
             for hit in [False,True]:
                 t=time.perf_counter()
-                with urlopen(Request(base+'analyze',data=given,headers={'Content-Type':'application/octet-stream'}),timeout=190) as response:
+                with urlopen(Request(base+'analyze',data=given,headers={'Content-Type':'application/octet-stream'}),timeout=620) as response:
                     j=json.load(response)
                 duration=round(time.perf_counter()-t,3)
                 assert j['cached']==hit

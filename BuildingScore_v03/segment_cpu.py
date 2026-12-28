@@ -13,10 +13,10 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from building_analysis import Detection, box_area, choose_subject, focus_parts, mask_box, merge_parts, overlap_box
-from local_models import BACKEND_LABELS, DINO_MODEL, SAM2_MODEL
-from segment_mlx import PROMPTS, convert
+from local_models import DINO_MODEL, SAM2_MODEL
+from mask_parts import PROMPTS, convert
 
-BACKEND = BACKEND_LABELS["cpu"]
+BACKEND = "grounding-dino-sam2"
 VERSION = "4"
 SCENE = {
     "building": "building", "person": "person", "tree": "tree",

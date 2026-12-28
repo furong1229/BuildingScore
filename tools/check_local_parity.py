@@ -61,15 +61,18 @@ def compare(mac, win):
         right = win[name]
         assert left["photoSha256"] == right["photoSha256"], (name, "different upload files")
         assert left["imageId"] == right["imageId"], (name, "different decoded pixels")
-        for key in ("version", "modelInputSize", "backend"):
+        for key in ("version", "modelInputSize", "backend", "modelRevision", "encoderEdge", "promptPlan"):
             assert left["analysis"][key] == right["analysis"][key], (name, key)
         assert left["reference"] == right["reference"], (name, "different atlas match")
         a, b = left["components"], right["components"]
         mapping, similarities = pair_components(a, b)
-        assert len(mapping) >= .95 * max(len(a), len(b)), (name, "component coverage", len(mapping), len(a), len(b))
+        assert len(mapping) == len(a) == len(b), (name, "component coverage", len(mapping), len(a), len(b))
+        paths = {part["id"]: part["path"] for part in a}
+        matched_paths = sum(paths[mapping[part["id"]]] == part["path"] for part in b)
+        assert matched_paths >= .95 * len(a), (name, "stroke paths", matched_paths, len(a))
         average = sum(similarities) / len(similarities)
-        assert average >= .95, (name, "component alignment", average)
-        assert abs(left["peak"] - right["peak"]) <= 1, (name, "different ensemble size")
+        assert average >= .99, (name, "component alignment", average)
+        assert left["peak"] == right["peak"], (name, "different ensemble size")
         a_score, b_score = left["score"], right["score"]
         for key in ("style", "bpm", "beats", "density", "lockScale"):
             assert a_score[key] == b_score[key], (name, key)
@@ -77,9 +80,9 @@ def compare(mac, win):
         b_notes = notes(b_score, mapping)
         count_a, count_b = sum(a_notes.values()), sum(b_notes.values())
         same = sum((a_notes & b_notes).values()) / max(count_a, count_b)
-        assert same >= .95, (name, "different score", same, count_a, count_b)
+        assert same == 1, (name, "different score", same, count_a, count_b)
         print(f"{name}: {len(a)}/{len(b)} components, {len(mapping)} matched, "
-              f"mean contour IoU {average:.2%}, "
+              f"mean contour IoU {average:.2%}, {matched_paths}/{len(a)} exact motion paths, "
               f"{count_a}/{count_b} notes, {same:.2%} agreement, "
               f"{left['peak']}/{right['peak']} simultaneous tracks, {a_score['style']}", flush=True)
 

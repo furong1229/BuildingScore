@@ -40,7 +40,7 @@ jobs:
             browser: chrome
     name: Test local uploads on ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -77,7 +77,7 @@ jobs:
           $env:BUILDINGSCORE_DATA_DIR = Join-Path $env:RUNNER_TEMP "BuildingScore Data"
           $photos = Join-Path $env:RUNNER_TEMP "photos"
           $report = Join-Path $env:RUNNER_TEMP "$($env:BS_PLATFORM).json"
-          python tools/test_local_upload.py $package.FullName --backend grounding-dino-sam2 --browser $env:BS_BROWSER --install --photos $photos --report $report
+          python tools/test_local_upload.py $package.FullName --backend sam3-torch --browser $env:BS_BROWSER --install --photos $photos --report $report
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

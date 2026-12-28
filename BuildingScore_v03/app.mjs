@@ -10,7 +10,7 @@ let displayImage=null,photoLoading=false,componentRevision=0;
 let analysisTicket=0,analysisRequest=null,analysisBusy=false;
 let modelStatus='正在检查识别服务。';
 const uploadPurpose=$('uploadPurpose').textContent;
-const backendNames={'sam3-mlx':'SAM 3 MLX','grounding-dino-sam2':'Grounding DINO + SAM 2.1'};
+const backendNames={'sam3-torch':'SAM 3','sam3-mlx':'SAM 3 MLX','grounding-dino-sam2':'Grounding DINO + SAM 2.1'};
 function showService(ready){
   modelStatus=ready?'照片识别已就绪。':'识别服务暂时离线。';
   $('uploadPurpose').textContent=ready?uploadPurpose:'音乐生成暂时离线';

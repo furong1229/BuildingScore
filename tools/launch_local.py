@@ -11,7 +11,7 @@ import sys
 PROJECT = Path(__file__).resolve().parents[1]
 APP = PROJECT / "BuildingScore_v03"
 sys.path.insert(0, str(APP))
-from local_models import DEFAULT_BACKEND, MODELS, data_path, model_path
+from local_models import SAM3_MODEL, data_path, model_path
 
 
 @contextmanager
@@ -31,15 +31,15 @@ def setup_lock(directory):
         yield
 
 
-def runtime_paths(backend):
-    requirements = PROJECT / f"requirements-local-{backend}.txt"
+def runtime_paths():
+    requirements = PROJECT / "requirements-local-sam3.txt"
     digest = hashlib.sha256(requirements.read_bytes()).hexdigest()[:12]
-    directory = data_path() / "environments" / f"{backend}-{sys.implementation.cache_tag}-{digest}"
+    directory = data_path() / "environments" / f"sam3-{sys.implementation.cache_tag}-{digest}"
     python = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     return requirements, directory, python
 
 
-def install_environment(uv, backend, requirements, directory, python):
+def install_environment(uv, requirements, directory, python):
     if not python.is_file():
         print("正在创建本机 Python 环境…", flush=True)
         subprocess.run([uv, "venv", "--no-config", "--python", sys.executable,
@@ -49,34 +49,30 @@ def install_environment(uv, backend, requirements, directory, python):
         print("正在安装本机识别依赖…", flush=True)
         command = [uv, "pip", "install", "--no-config", "--python", str(python),
                    "--only-binary", ":all:", "-r", str(requirements)]
-        if backend == "cpu" and sys.platform != "darwin":
+        if sys.platform != "darwin":
             command += ["--index", "https://download.pytorch.org/whl/cpu"]
         subprocess.run(command, check=True)
-        subprocess.run([str(python), str(PROJECT / "tools/install_models.py"), backend], check=True)
-        ready.touch()
 
 
 def launch(args):
     if sys.platform == "win32" and platform.machine().lower() not in {"amd64", "x86_64"}:
         raise RuntimeError("Windows 启动包需要 x64（Intel 或 AMD）环境。")
-    if args.backend == "mlx" and (sys.platform != "darwin" or platform.machine() != "arm64"):
-        raise RuntimeError("SAM 3 MLX 需要 Apple 芯片 Mac。")
-
-    os.environ["BUILDINGSCORE_BACKEND"] = args.backend
     os.environ.setdefault("HF_HOME", str(data_path() / "huggingface"))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
     os.environ.setdefault("HF_HUB_DISABLE_IMPLICIT_TOKEN", "1")
-    requirements, directory, python = runtime_paths(args.backend)
-    models_ready = lambda: all(m.ready(model_path(args.backend)) for m in MODELS[args.backend])
+    requirements, directory, python = runtime_paths()
+
+    def models_ready():
+        return SAM3_MODEL.ready(model_path())
 
     if not args.catalog_only and (not (directory / "buildingscore-installed").is_file()
                                   or not python.is_file() or not models_ready()):
         print("\n首次安装需要联网。Python、依赖和模型保存在本机用户目录。")
-        if args.backend == "mlx":
-            print("将下载约 3.4 GB 的 SAM 3 权重。")
-            print("模型条款 https://huggingface.co/facebook/sam3/blob/main/LICENSE")
+        if models_ready():
+            print("已找到 SAM 3 权重，校验通过后直接复用。")
         else:
-            print("将下载约 0.85 GB 的 Grounding DINO 与 SAM 2.1 权重。")
+            print("将下载约 3.4 GB 的 SAM 3 权重。")
+        print("模型条款 https://huggingface.co/facebook/sam3/blob/main/LICENSE")
         proceed = args.prepare
         if not args.prepare:
             try:
@@ -86,11 +82,11 @@ def launch(args):
                 proceed = False
         if proceed:
             with setup_lock(data_path()):
-                install_environment(args.uv, args.backend, requirements, directory, python)
-                if not models_ready():
-                    subprocess.run([str(python), str(PROJECT / "tools/install_models.py"), args.backend], check=True)
+                install_environment(args.uv, requirements, directory, python)
+                subprocess.run([str(python), str(PROJECT / "tools/install_models.py")], check=True)
                 if not models_ready():
                     raise RuntimeError("模型文件未下载完整，请重新启动。")
+                (directory / "buildingscore-installed").touch()
             print("本机识别已就绪。", flush=True)
         else:
             args.catalog_only = True
@@ -111,7 +107,6 @@ def launch(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uv", required=True)
-    parser.add_argument("--backend", choices=MODELS, default=DEFAULT_BACKEND)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--prepare", action="store_true", help="Install dependencies and models, then exit.")
     modes.add_argument("--catalog-only", action="store_true", help="Start the library with no recognition setup.")

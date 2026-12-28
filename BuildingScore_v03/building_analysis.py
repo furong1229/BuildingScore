@@ -1,4 +1,4 @@
-"""Automatic architecture prompts for the local SAM 3 MLX adapter."""
+"""Common architecture prompts and mask processing for both SAM 3 launchers."""
 import argparse
 from collections import Counter
 from dataclasses import dataclass
@@ -11,11 +11,12 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-from segment_mlx import PROMPTS, convert
+from mask_parts import PROMPTS, convert
+from local_models import ANALYSIS_REVISION, BACKEND, SAM3_MODEL
 from segmentation_quality import select_masks
 
 
-VERSION = '0.4.18'
+VERSION = ANALYSIS_REVISION
 BASE_PROMPTS = ('roof', 'window', 'column', 'door', 'staircase')
 ROOF_DETAILS = ('roof eave', 'stone balustrade', 'arch', 'beam')
 FACADE_DETAILS = ('glass facade', 'curved facade', 'metal wall', 'balcony',
@@ -96,10 +97,8 @@ def focus_parts(parts, subject):
     return near, subject
 
 
-def analyze(image, checkpoint):
-    # Cache the encoded image for every prompt in this request.
-    from sam3_mlx import build_sam3_image_model
-    from sam3_mlx.model.sam3_image_processor import Sam3Processor
+def analyze(image, checkpoint, prompts=None, threshold=.5):
+    from sam3_torch import EDGE, Sam3Torch
 
     start = time.monotonic()
     image_width, image_height = image.size
@@ -107,20 +106,16 @@ def analyze(image, checkpoint):
     identity.update(image.tobytes())
     image.thumbnail((ANALYSIS_EDGE, ANALYSIS_EDGE), Image.Resampling.LANCZOS)
     width, height = image.size
-    model = build_sam3_image_model(checkpoint_path=str(checkpoint), load_from_HF=False)
-    processor = Sam3Processor(model, confidence_threshold=.42)
-    state = processor.set_image(image)
+    model = Sam3Torch(checkpoint, image)
     prepare_seconds = round(time.monotonic() - start, 3)
     report = []
     detected = []
 
     def predict(prompt, threshold, stage):
         started = time.monotonic()
-        processor.confidence_threshold = threshold
-        prediction = processor.set_text_prompt(prompt, state)
-        masks = np.asarray(prediction['masks'])
-        selected = select_masks(masks, np.asarray(prediction['scores']), (height, width), threshold)
-        if prompt == 'building':
+        masks, scores = model.predict(prompt, threshold)
+        selected = select_masks(masks, scores, (height, width), threshold)
+        if stage == 'subject':
             accepted = len(selected)
         else:
             accepted = 0
@@ -129,7 +124,7 @@ def analyze(image, checkpoint):
                 if not part:
                     continue
                 part.update(semanticLabel=prompt, confidence=confidence, reviewStatus='unreviewed',
-                            provenance={'backend': 'sam3-mlx', 'version': VERSION,
+                            provenance={'backend': BACKEND, 'version': VERSION,
                                         'prompt': prompt, 'threshold': threshold,
                                         'stage': stage})
                 detected.append(Detection(part, mask, mask_box(mask)))
@@ -137,35 +132,45 @@ def analyze(image, checkpoint):
         report.append({'prompt': prompt, 'stage': stage, 'threshold': threshold,
                        'raw': len(masks), 'accepted': accepted,
                        'seconds': round(time.monotonic() - started, 3)})
-        return selected if prompt == 'building' else None
+        return selected if stage == 'subject' else None
 
-    subject = choose_subject(predict('building', .40, 'subject'))
-    for prompt in BASE_PROMPTS:
-        predict(prompt, .44, 'common')
+    if prompts:
+        for prompt in prompts:
+            predict(prompt, threshold, 'manual')
+        parts, focused_subject = merge_parts(detected), None
+        visible_roof = any(d.part['semanticLabel'] == 'roof' for d in parts)
+        plan = 'manual'
+    else:
+        subject = choose_subject(predict('building', .40, 'subject'))
+        for prompt in BASE_PROMPTS:
+            predict(prompt, .44, 'common')
 
-    subject_area = box_area(subject['bounds']) if subject else .25
-    visible_roof = any(d.part['semanticLabel'] == 'roof'
-                       and d.part['areaRatio'] >= max(.006, subject_area * .035)
-                       for d in detected)
-    common_count = len(detected)
-    if visible_roof:
-        for prompt in ROOF_DETAILS:
-            predict(prompt, .36, 'detail')
-    # Modern buildings can also have a visible roof. If that route found no details,
-    # check for façade articulation as well.
-    used_facade_prompts = not visible_roof or len(detected) == common_count
-    if used_facade_prompts:
-        for prompt in FACADE_DETAILS:
-            predict(prompt, .32, 'detail')
-    parts, focused_subject = focus_parts(merge_parts(detected), subject)
-    if len(parts) < 3 or len({p.part['semanticLabel'] for p in parts}) < 2:
-        # Sparse first passes get alternate parts rather than repeated synthetic masks.
-        additions = ('dome', 'wall') if visible_roof else ('arch', 'dome', 'wall')
-        if not used_facade_prompts:
-            additions += ('glass facade', 'curved facade', 'balcony')
-        for prompt in additions:
-            predict(prompt, .32, 'supplement')
+        subject_area = box_area(subject['bounds']) if subject else .25
+        visible_roof = any(d.part['semanticLabel'] == 'roof'
+                           and d.part['areaRatio'] >= max(.006, subject_area * .035)
+                           for d in detected)
+        common_count = len(detected)
+        if visible_roof:
+            for prompt in ROOF_DETAILS:
+                predict(prompt, .36, 'detail')
+        # Modern buildings can also have a visible roof. If that route found no details,
+        # check for façade articulation as well.
+        used_facade_prompts = not visible_roof or len(detected) == common_count
+        if used_facade_prompts:
+            for prompt in FACADE_DETAILS:
+                predict(prompt, .32, 'detail')
         parts, focused_subject = focus_parts(merge_parts(detected), subject)
+        if len(parts) < 3 or len({p.part['semanticLabel'] for p in parts}) < 2:
+            # Sparse first passes get alternate parts rather than repeated synthetic masks.
+            additions = ('dome', 'wall') if visible_roof else ('arch', 'dome', 'wall')
+            if not used_facade_prompts:
+                additions += ('glass facade', 'curved facade', 'balcony')
+            for prompt in additions:
+                predict(prompt, .32, 'supplement')
+            parts, focused_subject = focus_parts(merge_parts(detected), subject)
+
+        plan = ('roof-and-facade' if visible_roof and used_facade_prompts
+                else 'roof-detail' if visible_roof else 'facade-detail')
 
     types = Counter(p.part['semanticLabel'] for p in parts)
     if parts and len(types) >= 2:
@@ -175,12 +180,13 @@ def analyze(image, checkpoint):
     components = [d.part for d in parts[:MAX_PARTS]]
     building = {
         'schemaVersion': 2, 'imageId': identity.hexdigest(), 'orientation': 'exif-transposed',
-        'source': 'sam3-mlx-auto-unreviewed', 'imageWidth': image_width, 'imageHeight': image_height,
+        "source": BACKEND + ("-manual-unreviewed" if prompts else "-auto-unreviewed"),
+        'imageWidth': image_width, 'imageHeight': image_height,
         'components': components,
         'analysis': {
-            'version': VERSION, 'backend': 'sam3-mlx', 'subject': focused_subject,
-            'formHint': hint, 'promptPlan': 'roof-and-facade' if visible_roof and used_facade_prompts
-            else 'roof-detail' if visible_roof else 'facade-detail',
+            'version': VERSION, 'backend': BACKEND, 'subject': focused_subject,
+            'formHint': hint, 'promptPlan': plan,
+            'modelRevision': SAM3_MODEL.revision, 'encoderEdge': EDGE,
             'modelInputSize': [width, height], 'prepareSeconds': prepare_seconds,
             'seconds': round(time.monotonic() - start, 3), 'candidateCount': len(parts),
             'truncated': len(parts) > MAX_PARTS,
@@ -194,10 +200,12 @@ def main():
     parser.add_argument('image', type=Path)
     parser.add_argument('--checkpoint', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--prompts', nargs='+')
+    parser.add_argument('--threshold', type=float, default=.5)
     args = parser.parse_args()
     with Image.open(args.image) as source:
         image = ImageOps.exif_transpose(source).convert('RGB')
-    building, report = analyze(image, args.checkpoint)
+    building, report = analyze(image, args.checkpoint, args.prompts, args.threshold)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'building.json').write_text(json.dumps(building), encoding='utf-8')
     (args.out / 'report.json').write_text(json.dumps(report), encoding='utf-8')

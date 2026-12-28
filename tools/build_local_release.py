@@ -10,7 +10,7 @@ from urllib.request import urlopen
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-VERSION = "0.9.16"
+VERSION = "0.9.17"
 UV_VERSION = "0.14.0"
 UV_URL = f"https://github.com/astral-sh/uv/releases/download/{UV_VERSION}"
 TARGETS = {
@@ -47,10 +47,11 @@ def executable(bundled, target):
 def get_project_files():
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=PROJECT).decode().split("\0")
     parts = [p for p in tracked if p.startswith("BuildingScore_v03/")
-             and not Path(p).name.startswith("test_")]
+             and not Path(p).name.startswith("test_")
+             and Path(p).name not in {"segment_mlx.py", "segment_cpu.py"}]
     return parts + [
-        "README.md", "LICENSES.md", "docs/setup.md", "requirements-local-mlx.txt",
-        "requirements-local-cpu.txt", "tools/install_models.py", "tools/launch_local.py",
+        "README.md", "LICENSES.md", "docs/setup.md", "requirements-local-sam3.txt",
+        "tools/install_models.py", "tools/launch_local.py",
     ]
 
 
@@ -62,22 +63,16 @@ def build(target, out, downloads):
                                 "1cc45f0d9906624c92d834f7890c75f1f6fc6e5216743a8a26cb089dd0ca72b3")
     folder = f"BuildingScore-v{VERSION}-{target}"
     loc = out / (folder + ".zip")
-    launchers = [launcher]
-    mac_hint = ""
-    if target == "macOS-AppleSilicon":
-        launchers.append("Start-BuildingScore-SAM3.command")
-        mac_hint = "若要继续用原来的 Mac SAM 3 识别，请双击 Start-BuildingScore-SAM3.command。\n"
     with zipfile.ZipFile(loc, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for filename in get_project_files():
             archive.write(PROJECT / filename, f"{folder}/{filename}")
-        for shortcut in launchers:
-            entry = zipfile.ZipInfo(f"{folder}/{shortcut}")
-            entry.create_system = 3
-            entry.external_attr = 0o100755 << 16
-            script = (PROJECT / shortcut).read_text(encoding="utf-8")
-            if target == "Windows-x64":
-                script = script.replace("\n", "\r\n")
-            archive.writestr(entry, script)
+        entry = zipfile.ZipInfo(f"{folder}/{launcher}")
+        entry.create_system = 3
+        entry.external_attr = 0o100755 << 16
+        script = (PROJECT / launcher).read_text(encoding="utf-8")
+        if target == "Windows-x64":
+            script = script.replace("\n", "\r\n")
+        archive.writestr(entry, script)
         boot = zipfile.ZipInfo(f"{folder}/runtime/{binary_name}")
         boot.create_system = 3
         boot.external_attr = 0o100755 << 16
@@ -88,10 +83,9 @@ def build(target, out, downloads):
         archive.writestr(f"{folder}/START-HERE.txt", (
             f"BuildingScore {VERSION}\n\n"
             f"完整解压安装包后，双击 {launcher}。\n"
-            "首次启动需要联网。按提示安装依赖和照片识别模型。\n"
+            "首次启动需要联网。按提示安装依赖和 SAM 3 权重（约 3.4 GB）。\n"
             "等待浏览器打开，点击「上传建筑照片」，生成后点播放。\n"
             "以后双击同一启动器即可使用。保持启动窗口打开。\n"
-            f"{mac_hint}"
             "安装说明请见 docs/setup.md 或 GitHub 版本页。\n"
         ).encode("utf-8-sig"))
     print(loc, flush=True)

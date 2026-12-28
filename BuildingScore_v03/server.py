@@ -13,12 +13,11 @@ import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-from local_models import BACKEND_LABELS, DEFAULT_BACKEND, MODELS, data_path, model_path
+from local_models import ANALYSIS_REVISION, BACKEND, SAM3_MODEL, data_path, model_path
 
 ROOT=Path(__file__).resolve().parent
 LOCK=threading.Lock()
-BACKEND = os.environ.get('BUILDINGSCORE_BACKEND', DEFAULT_BACKEND)
-MODEL_ROOT = model_path(BACKEND)
+MODEL_ROOT = model_path()
 CACHE = data_path() / 'segmentation'
 os.environ.setdefault('HF_HOME', str(data_path() / 'huggingface'))
 os.environ['HF_HUB_OFFLINE'] = '1'
@@ -28,33 +27,23 @@ MAX_PIXELS = 25_000_000
 
 
 def dependencies_installed():
-    modules = ('sam3_mlx', 'cv2', 'PIL') if BACKEND == 'mlx' else ('torch', 'transformers', 'cv2', 'PIL')
+    modules = ('torch', 'safetensors', 'cv2', 'numpy', 'PIL', 'ftfy', 'regex')
     return all(importlib.util.find_spec(name) is not None for name in modules)
 
 
 def model_ready():
-    return dependencies_installed() and all(model.ready(MODEL_ROOT) for model in MODELS[BACKEND])
+    return dependencies_installed() and SAM3_MODEL.ready(MODEL_ROOT)
 
 
 def analysis_command(auto, prompts, threshold):
-    if BACKEND == 'cpu':
-        script = 'segment_cpu.py'
-        args = ['--models', str(MODEL_ROOT)]
-        revision = 'cpu-4'
-    else:
-        script = 'building_analysis.py' if auto else 'segment_mlx.py'
-        args = ['--checkpoint', str(MODELS['mlx'][0].folder(MODEL_ROOT) / 'model.safetensors')]
-        revision = 'mlx-0.4.18'
+    checkpoint = SAM3_MODEL.folder(MODEL_ROOT) / 'model.safetensors'
+    args = ['--checkpoint', str(checkpoint)]
     if not auto:
         args += ['--threshold', str(threshold), '--prompts', *prompts]
-    # Segmentation results from different backends, weights or prompts are not interchangeable.
-    weights = []
-    for model in MODELS[BACKEND]:
-        stat = (model.folder(MODEL_ROOT) / 'model.safetensors').stat()
-        weights.append((model.revision, stat.st_size, stat.st_mtime_ns))
-    cache_version = json.dumps([revision, auto, prompts, threshold, weights]).encode()
-    timeout = 300 if auto and BACKEND == 'cpu' else 180 if auto else 600
-    return script, args, cache_version, timeout
+    stat = checkpoint.stat()
+    cache_version = json.dumps([BACKEND, ANALYSIS_REVISION, SAM3_MODEL.revision,
+                                stat.st_size, stat.st_mtime_ns, auto, prompts, threshold]).encode()
+    return 'building_analysis.py', args, cache_version, 600
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -78,7 +67,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlparse(self.path).path=='/api/health':
             return self.reply(200, {
-                'backend': BACKEND_LABELS[BACKEND], 'installed': dependencies_installed(),
+                'backend': BACKEND, 'installed': dependencies_installed(),
                 'modelReady': model_ready(), 'busy': LOCK.locked(),
             })
         return super().do_GET()

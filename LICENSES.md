@@ -80,9 +80,11 @@
 
 ## 模型与音频
 
-[本地适配器](https://github.com/MedMLX/sam3-mlx) 与 [SAM 3](https://github.com/facebookresearch/sam3) 单独安装。仓库不分发模型权重。使用前请查阅上游条款。
+两端使用 [SAM 3](https://github.com/facebookresearch/sam3) 的图像模型。启动器在使用者电脑上下载[原试用版的固定权重](https://huggingface.co/mlx-community/sam3-image/tree/b72a14d8127e17e6f2a3d2e075bbbf4307ba146e)，仓库与 ZIP 均不附权重。请先阅读 [SAM 许可](BuildingScore_v03/SAM-LICENSE.txt)。
 
-两个启动包默认使用 Grounding DINO Tiny 与 SAM 2.1 Hiera Tiny。模型页均列出 Apache 2.0 许可，首次运行从各自的模型仓库下载安装。启动包附有 uv 及其许可文件。[Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny) · [SAM 2.1 Hiera Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny) · [uv](https://github.com/astral-sh/uv/tree/0.14.0)
+PyTorch 推理适配器依据公开的 SAM 3 实现和 [MedMLX SAM 3 0.4.2](https://github.com/MedMLX/sam3-mlx/tree/v0.4.2) 的图像推理流程编写，预处理与分词代码改编自该版本。上述 SAM 相关代码遵循 [SAM 许可](BuildingScore_v03/SAM-LICENSE.txt)。CLIP 词表和分词相关第三方说明见[许可与署名](BuildingScore_v03/THIRD_PARTY_NOTICES.md)。启动包附 [uv](https://github.com/astral-sh/uv/tree/0.14.0) 及其许可文件。
+
+源码中保留用于历史对比的 [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny) 和 [SAM 2.1 Hiera Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny) 脚本。当前双击启动包只使用 SAM 3。
 
 四个本地采样来自 Versilian Studios LLC / VCSL contributors，CC0。详见 [采样清单](BuildingScore_v03/assets/samples/manifest.json) 和 [原始许可](BuildingScore_v03/assets/samples/LICENSE.txt)。
 

@@ -14,11 +14,13 @@ from urllib.request import urlopen
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
+# Derived from the original SAM 3 trial on these same encoded inputs.
+# Counts are validation criteria only and never enter the recognition process.
 PHOTOS = {
-    "temple": (21, {"roof", "staircase", "stone balustrade", "signboard", "finial"}, 7),
-    "temple-full": (24, {"roof", "staircase", "stone balustrade", "signboard", "finial"}, 7),
-    "colosseum": (12, {"arch"}, 3),
-    "fallingwater": (12, {"window"}, 3),
+    "temple": (29, {"roof", "staircase", "column", "stone balustrade"}, 11),
+    "temple-full": (32, {"roof", "staircase", "column", "stone balustrade", "door"}, 7),
+    "colosseum": (28, {"column", "window", "curved facade"}, 3),
+    "fallingwater": (12, {"stone wall", "glass facade", "balcony"}, 3),
 }
 
 AUDIO_PROBE = """
@@ -50,12 +52,10 @@ window.AudioContext = class extends Audio {
 """
 
 
-def launcher_command(package, backend):
+def launcher_command(package):
+    assert not (package / "Start-BuildingScore-SAM3.command").exists()
     if os.name == "nt":
         return ["cmd.exe", "/d", "/c", "Start-BuildingScore.cmd"]
-    sam3 = "Start-BuildingScore-SAM3.command"
-    if backend == "sam3-mlx" and (package / sam3).is_file():
-        return ["./" + sam3]
     return ["./Start-BuildingScore.command"]
 
 
@@ -107,7 +107,7 @@ def upload_piece(page, photo, backend, minimum, expected, minimum_peak, record):
     name = photo.stem
     page.evaluate("delete window.analysisResults['/api/analyze']")
     page.locator("#photo").set_input_files(photo)
-    reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=320_000).json_value()
+    reply = page.wait_for_function("()=>window.analysisResults['/api/analyze']", timeout=620_000).json_value()
     assert reply["ok"], reply["data"]
     result = reply["data"]
     building = result["building"]
@@ -115,6 +115,9 @@ def upload_piece(page, photo, backend, minimum, expected, minimum_peak, record):
     assert not result["cached"] and not result.get("reference", {}).get("exact")
     assert building["analysis"]["backend"] == backend
     assert len(parts) >= minimum, (name, len(parts), result["report"])
+    if name == "temple":
+        assert sum(p["semanticLabel"] == "stone balustrade" for p in parts) >= 17
+    assert building["analysis"]["encoderEdge"] == 1008
     types = {p["semanticLabel"] for p in parts}
     assert expected <= types, (name, types)
     assert all(p["provenance"]["backend"] == backend and len(p["polygon"]) >= 3 for p in parts)
@@ -169,21 +172,19 @@ def verify_browser(url, photos, backend, browser_channel, record):
         page.add_init_script(AUDIO_PROBE)
         page.goto(url + "/?mode=listen")
         page.wait_for_selector("#perform:enabled")
-        cpu = backend == "grounding-dino-sam2"
-        minima = PHOTOS["temple"] if cpu else (3, set(), 3)
+        minima = PHOTOS["temple"]
         results["temple"] = upload_piece(page, photos / "temple.png", backend, *minima, record)
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
-        if backend == "grounding-dino-sam2":
-            assert page.locator("#threshold").input_value() == "0.25"
+        assert float(page.locator("#threshold").input_value()) == .5
         page.locator("#segment").click()
         manual = page.wait_for_function("()=>window.analysisResults['/api/segment']", timeout=620_000).json_value()
         assert manual["ok"], manual["data"]
         assert manual["data"]["building"]["components"], "Manual prompt returned no masks"
-        if cpu:
-            page.locator("#listenMode").click()
-            for name in ("temple-full", "colosseum", "fallingwater"):
-                results[name] = upload_piece(page, photos / (name + ".png"), backend, *PHOTOS[name], record)
+        assert manual["data"]["building"]["analysis"]["backend"] == backend
+        page.locator("#listenMode").click()
+        for name in ("temple-full", "colosseum", "fallingwater"):
+            results[name] = upload_piece(page, photos / (name + ".png"), backend, *PHOTOS[name], record)
         assert not errors and not external, (errors, external)
         browser.close()
     print(f"Fresh upload and prompt refinement completed in {time.monotonic() - start:.1f}s", flush=True)
@@ -193,14 +194,14 @@ def verify_browser(url, photos, backend, browser_channel, record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
-    parser.add_argument("--backend", required=True, choices=["sam3-mlx", "grounding-dino-sam2"])
+    parser.add_argument("--backend", default="sam3-torch", choices=["sam3-torch"])
     parser.add_argument("--browser", default="chrome")
     parser.add_argument("--install", action="store_true")
     parser.add_argument("--photos", type=Path, help="Use identical PNG fixtures on both platforms.")
     parser.add_argument("--report", type=Path, help="Save detected components and the exported score.")
     args = parser.parse_args()
     package = args.package.resolve()
-    command = launcher_command(package, args.backend)
+    command = launcher_command(package)
     if args.install:
         subprocess.run(command + ["--prepare"], cwd=package, check=True, timeout=1200)
     env = dict(os.environ, UV_OFFLINE="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUTF8="1")

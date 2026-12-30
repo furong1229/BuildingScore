@@ -28,6 +28,7 @@ __pycache__/
 !BuildingScore_v03/index.html
 *.png
 !docs/player.png
+!docs/temple-960.png
 !BuildingScore_v03/reference.png
 node_modules/
 runtime/

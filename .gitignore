@@ -29,6 +29,10 @@ __pycache__/
 *.png
 !docs/player.png
 !docs/player-upload.png
+!docs/part-score.png
+!docs/compare-styles.png
+!docs/studio-edit.png
+!docs/share-preview.png
 !docs/temple-960.png
 !BuildingScore_v03/reference.png
 node_modules/

@@ -2,7 +2,7 @@
 
 本仓库仅包含带来源和许可记录的 71 个摄影案例。每张照片对应的文件页、作者和原始许可见下表。图片按演奏和预览需要调整了尺寸、裁切或编码，相关缩略图及对应图像改编沿用原图许可。曲库清单 [library-0911.json](BuildingScore_v03/assets/library-0911.json) 另含历史标题及图像摘要。代码、音乐与第三方素材的权利分别保留，仓库公开不代表授予所有素材的再许可。
 
-首页的两段有声演示均由 BuildingScore 生成。祈年殿视频、入口截图、项目默认图和 [960 × 640 测试图](docs/temple-960.png) 使用 Fong Chen 的[公有领域照片](https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG)。
+首页的两段有声演示均由 BuildingScore 生成。祈年殿视频、普通版与专业版界面截图、分享模板预览、项目默认图和 [960 × 640 测试图](docs/temple-960.png) 使用 Fong Chen 的[公有领域照片](https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG)。
 
 清华大学二校门有两张不同的照片。
 

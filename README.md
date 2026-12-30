@@ -18,11 +18,13 @@ https://github.com/user-attachments/assets/bc6e3e78-519c-4e47-804c-b5076fdea8e8
 
 ### 清华大学二校门 · 西方古典
 
-**00:32–00:42**　留意「清华园」匾额上的竖琴，随后右侧柱列加入，管风琴接过应答。
+**00:23–00:29**　看白线沿中央拱券划出弧线。大提琴拉出长音，「清华园」匾额上的竖琴和上方檐口的管风琴先后加入。
 
-https://github.com/user-attachments/assets/2c339f3e-3417-46c4-a121-56f9d0e7c51d
+https://github.com/user-attachments/assets/d9462b85-d12f-43e9-98f3-6b923aa8dff9
 
-*摄影 [そらみみ (Soramimi)](https://commons.wikimedia.org/wiki/File:Former_gate_of_Tsinghua_University.JPG) · 原照与动画改编采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · [单独打开视频](https://github.com/user-attachments/assets/2c339f3e-3417-46c4-a121-56f9d0e7c51d)*
+*课程版实录 · 24 个构件，含人工标注 · [单独打开视频](https://github.com/user-attachments/assets/d9462b85-d12f-43e9-98f3-6b923aa8dff9)*
+
+这段演奏使用课程版的蓝天正面照。公开曲库和安装包使用[另一张二校门照片](LICENSES.md)，构件位置和编曲也有所不同。
 
 ## Demo 功能与特点
 

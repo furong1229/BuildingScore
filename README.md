@@ -45,12 +45,12 @@ https://github.com/user-attachments/assets/d9462b85-d12f-43e9-98f3-6b923aa8dff9
 
 ### 本地运行
 
-**想用自己的照片自动生成演奏？** 按系统下载 [v0.9.17 启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.17)。建议配备 **16 GB 内存、10 GB 可用磁盘空间**，无需独立显卡。
+**想用自己的照片自动生成演奏？** 按系统下载 [v0.9.18 启动包](https://github.com/furong1229/BuildingScore/releases/tag/v0.9.18)。建议配备 **16 GB 内存、10 GB 可用磁盘空间**，无需独立显卡。
 
 | 系统 | 下载 | 解压后双击 |
 | --- | --- | --- |
-| Windows 10 / 11，Intel 或 AMD 64 位处理器 | [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.17/BuildingScore-v0.9.17-Windows-x64.zip) | `Start-BuildingScore.cmd` |
-| Apple 芯片 Mac，建议 macOS 14 或更新版本 | [macOS](https://github.com/furong1229/BuildingScore/releases/download/v0.9.17/BuildingScore-v0.9.17-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` |
+| Windows 10 / 11，Intel 或 AMD 64 位处理器 | [Windows x64](https://github.com/furong1229/BuildingScore/releases/download/v0.9.18/BuildingScore-v0.9.18-Windows-x64.zip) | `Start-BuildingScore.cmd` |
+| Apple 芯片 Mac，建议 macOS 14 或更新版本 | [macOS](https://github.com/furong1229/BuildingScore/releases/download/v0.9.18/BuildingScore-v0.9.18-macOS-AppleSilicon.zip) | `Start-BuildingScore.command` |
 
 1. 完整解压 ZIP，双击表中的启动文件。使用期间保持启动窗口打开。
 2. 首次启动时联网，按回车安装 Python、依赖和 SAM 3 模型。模型约 **3.4 GB**。安装完成后，浏览器会自动打开。
@@ -64,7 +64,7 @@ https://github.com/user-attachments/assets/d9462b85-d12f-43e9-98f3-6b923aa8dff9
 
 保存[祈年殿测试照片（960 × 640 PNG）](https://raw.githubusercontent.com/furong1229/BuildingScore/main/docs/temple-960.png)，将原图拖入本地版页面。
 
-- **输入**　支持 JPG、PNG 和 WebP 静态照片。单张不超过 20 MB，像素总数不超过 2,500 万。建议选择主体清晰、遮挡较少的照片。
+- **输入**　支持 JPG、PNG 和 WebP 静态照片。含附加图像的手机 JPEG 会读取主图。单张不超过 20 MB，像素总数不超过 2,500 万。建议选择主体清晰、遮挡较少的照片。
 - **识别与编曲**　SAM 3 分割出屋面、立柱和石栏杆等构件。系统推荐一套配器，再按构件的位置与轮廓安排入场和音高。
 - **播放**　两台测试机都识别出 **29 个演奏构件**，推荐「中国传统」。点击播放，白线随音乐在原图上展开。点作品名旁的铅笔可以改名。
 

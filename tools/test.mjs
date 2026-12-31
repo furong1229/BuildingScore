@@ -14,6 +14,6 @@ function run(...args) {
 }
 run('../tools/build_library.mjs','--check');
 for (const test of ['engine','structure','segmentation','density','visual','arrangement',
-                    'performance','detail','library','styles','style_match']) {
+                    'performance','detail','library','styles','style_match','upload_recovery']) {
   run('test_' + test + '.mjs');
 }

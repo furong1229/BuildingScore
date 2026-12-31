@@ -5,6 +5,8 @@ import importlib.util
 import io
 import json
 import os
+import re
+import time
 import subprocess
 import sys
 import tempfile
@@ -24,6 +26,38 @@ os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['TRANSFORMERS_OFFLINE'] = '1'
 MAX_UPLOAD = 20 * 1024 * 1024
 MAX_PIXELS = 25_000_000
+
+
+def supported_photo(photo):
+    # JPEG/MPF phone photos may carry a second image (e.g. depth or HDR).
+    # The browser and the model both use the primary JPEG. Do not expand
+    # additional images, or treat animation frames as static uploads.
+    if photo.format == 'MPO':
+        return photo.tell() == 0
+    return photo.format in {'JPEG', 'PNG', 'WEBP'} and getattr(photo, 'n_frames', 1) == 1
+
+
+# A desktop POST normally returns its result directly. If the response is
+# interrupted, the same browser can read it again without resending the image.
+# Keep only two recent replies in memory. No raw photo or token goes to disk.
+RECENT = {}
+RECENT_LOCK = threading.Lock()
+JOB_ID = re.compile(r"[0-9]{13}-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
+
+
+def recent_reply(key, update=None):
+    with RECENT_LOCK:
+        now = time.monotonic()
+        for old in list(RECENT):
+            if RECENT[old][0] <= now:
+                del RECENT[old]
+        if update:
+            if key not in RECENT and len(RECENT) >= 2:
+                del RECENT[next(iter(RECENT))]
+            # Allow for the inference timeout while pending. Completed results
+            # are readable for two minutes after the original request ends.
+            RECENT[key] = (now + (720 if update[0] == 202 else 120), update)
+        return RECENT.get(key, (0, None))[1]
 
 
 def dependencies_installed():
@@ -63,12 +97,27 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control','no-store')
         super().end_headers()
     def reply(self,status,payload):
+        if getattr(self, 'job', None):
+            recent_reply(self.job, (status, payload))
+            self.job = None
         data=json.dumps(payload,ensure_ascii=False).encode('utf-8');self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     def do_GET(self):
-        if urlparse(self.path).path=='/api/health':
+        path = urlparse(self.path).path
+        if path.startswith('/api/jobs/'):
+            key = path.removeprefix('/api/jobs/')
+            host = self.headers.get('Host', '')
+            if (host.split(':')[0] not in {'127.0.0.1', 'localhost'}
+                    or self.headers.get('Origin') not in (None, f'http://{host}')
+                    or not JOB_ID.fullmatch(key) or self.headers.get('X-BuildingScore-Job') != key):
+                return self.reply(403, {'error': '无法读取此任务'})
+            result = recent_reply(key)
+            if not result:
+                return self.reply(404, {'error': '未找到这次识别任务。请检查启动窗口后重新上传。'})
+            return self.reply(*result)
+        if path=='/api/health':
             return self.reply(200, {
                 'backend': BACKEND, 'installed': dependencies_installed(),
-                'modelReady': model_ready(), 'busy': LOCK.locked(),
+                'modelReady': model_ready(), 'busy': LOCK.locked(), 'recoverResults': True,
             })
         return super().do_GET()
 
@@ -111,11 +160,18 @@ class Handler(SimpleHTTPRequestHandler):
         if not LOCK.acquire(blocking=False):
             return self.reply(409, {'error': '本机正在识别另一张照片，请稍后重试'})
         try:
+            key = self.headers.get('X-BuildingScore-Job', '')
+            if JOB_ID.fullmatch(key):
+                if recent_reply(key):
+                    return self.reply(409, {'error': '重复的识别任务'})
+                self.job = key
+                recent_reply(key, (202, {'jobId': key}))
             self.handle_analysis(length, auto, prompts, threshold)
         except subprocess.TimeoutExpired:
             self.reply(504, {'error': '本次识别超时。可换一张较清晰的照片或手工标注。'})
         except (BrokenPipeError, ConnectionResetError):
-            pass
+            if getattr(self, 'job', None):
+                recent_reply(self.job, (400, {'error': '照片上传中断，请重新上传。'}))
         except Exception as error:
             self.log_error('Analysis failed: %s', error)
             self.reply(500, {'error': '本地识别未完成，请重试或查看启动窗口。'})
@@ -149,8 +205,8 @@ class Handler(SimpleHTTPRequestHandler):
             with Image.open(io.BytesIO(body)) as photo:
                 if photo.width * photo.height > MAX_PIXELS:
                     return self.reply(413, {'error': '照片最多支持 2500 万像素'})
-                if auto and (photo.format not in {'JPEG', 'PNG', 'WEBP'} or getattr(photo, 'n_frames', 1) != 1):
-                    return self.reply(415, {'error': '请选择静态 JPG、PNG 或 WebP 照片'})
+                if auto and not supported_photo(photo):
+                    return self.reply(415, {'error': '请上传静态 JPG、PNG 或 WebP 照片。动图请先导出单帧。'})
                 photo.load()
         except Image.DecompressionBombError:
             return self.reply(413, {'error': '照片最多支持 2500 万像素'})
@@ -162,7 +218,7 @@ class Handler(SimpleHTTPRequestHandler):
         CACHE.mkdir(parents=True, exist_ok=True)
         cached = CACHE/(cache_key+'.json')
         if cached.is_file():
-            payload = json.loads(cached.read_text())
+            payload = json.loads(cached.read_text(encoding='utf-8'))
             return self.send_analysis({**payload, 'cached': True}, body)
 
         with tempfile.TemporaryDirectory(prefix='buildingscore-') as directory:

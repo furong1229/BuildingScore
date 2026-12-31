@@ -9,6 +9,7 @@ const scoreMargin=150;
 let displayImage=null,photoLoading=false,componentRevision=0;
 let analysisTicket=0,analysisRequest=null,analysisBusy=false;
 let modelStatus='正在检查识别服务。';
+let scheduleServiceCheck=()=>{}, recoverResults=false;
 const uploadPurpose=$('uploadPurpose').textContent;
 const backendNames={'sam3-torch':'SAM 3','sam3-mlx':'SAM 3 MLX','grounding-dino-sam2':'Grounding DINO + SAM 2.1'};
 function showService(ready){
@@ -653,20 +654,67 @@ function analysisStatus(message){
   status(message);
 }
 
-async function analysisReply(endpoint,file,isCurrent){
-  let response=await fetch(endpoint,{method:'POST',body:file,headers:{'Content-Type':'application/octet-stream'}});
-  let result=await response.json().catch(()=>null);
-  const jobId=result?.jobId;
-  if(response.status===202&&!/^\d{13}-[a-f0-9-]{36}$/.test(jobId||'')){
+function analysisProblem(response,result){
+  const code=response.status;
+  if(typeof result?.error==='string'&&result.error.trim())return result.error;
+  if(code===413)return '文件过大，请导出较小的 JPG 或 PNG 后重新上传。';
+  if(code===415)return '请选择静态 JPG、PNG 或 WebP 照片。动图请先导出单帧。';
+  if(code===429||code===409)return '识别任务较多，请稍后再试。';
+  if(code===401||code===403)return '网站未能接收照片，请在浏览器重新打开原链接再试。';
+  if(code===404||code===405)return '当前地址没有识别接口，请从 BuildingScore 启动页或分享链接打开。';
+  if(code===503)return '识别电脑暂时离线，请稍后重试。';
+  if(code>=500)return '识别连接暂时中断，请稍后重试（'+code+'）。';
+  return '没有收到完整的识别结果，请刷新页面后重新上传。';
+}
+
+async function analysisReply(endpoint,file,isCurrent,localJob){
+  // Only repeat a read, never the photo upload. Retrying a POST could enqueue
+  // the same picture twice, or replace a newer selection.
+  const headers={'Content-Type':'application/octet-stream'};
+  if(localJob)headers['X-BuildingScore-Job']=localJob;
+  let response,result;
+  try{
+    response=await fetch(endpoint,{method:'POST',body:file,headers});
+    result=await response.json().catch(()=>null);
+    if(response.status!==202){
+      if(!localJob||result?.error||result?.building||![200,502,504].includes(response.status)){
+        return {response,result};
+      }
+    }
+  }catch(error){
+    if(!localJob||!(error instanceof TypeError))throw error;
+  }
+  const jobId=response?.status===202?result?.jobId:localJob;
+  if(!/^\d{13}-[a-f0-9-]{36}$/.test(jobId||'')){
     throw Error('识别服务未返回有效任务，请重试。');
   }
-  const deadline=Date.now()+215_000;
-  while(response.status===202&&isCurrent()){
+  const deadline=Date.now()+(localJob?660_000:215_000);
+  let failures=0;
+  while(isCurrent()){
     if(Date.now()>deadline)throw Error('识别等待超时，请重试。');
-    await new Promise(resolve=>setTimeout(resolve,850));
+    await new Promise(resolve=>setTimeout(resolve,failures?800*2**failures:850));
     if(!isCurrent())break;
-    response=await fetch('/api/jobs/'+encodeURIComponent(jobId),{cache:'no-store'});
-    result=await response.json().catch(()=>null);
+    try{
+      response=await fetch('/api/jobs/'+encodeURIComponent(jobId),{
+        headers:localJob?{'X-BuildingScore-Job':localJob}:{},
+        cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(15_000)
+      });
+      result=await response.json().catch(()=>null);
+      if(response.status===202&&result?.jobId===jobId){
+        if(failures&&isCurrent())analysisStatus('连接已恢复，正在等待识别结果…');
+        failures=0;
+        continue;
+      }
+      if(result?.building||result?.error||![200,202,408,429,500,502,503,504].includes(response.status)){
+        return {response,result};
+      }
+    }catch(error){
+      if(!(error instanceof TypeError)&&!['AbortError','TimeoutError'].includes(error?.name))throw error;
+      response=null;
+    }
+    if(!isCurrent())break;
+    if(++failures>3)throw Error(response?analysisProblem(response,result):'获取识别结果时连接中断，请检查网络后重试。');
+    analysisStatus('连接不稳定，正在重新获取识别结果（'+failures+'/3）…');
   }
   return {response,result};
 }
@@ -700,12 +748,13 @@ async function recognizePhoto(mode){
       if(!isCurrent())return;
       if(edit!==componentRevision){analysisStatus('已保留当前构件修改。');return}
       analysisStatus(progress);
-      const {response,result}=await analysisReply(endpoint,file,isCurrent);
+      const localJob=recoverResults&&globalThis.crypto?.randomUUID?Date.now()+'-'+crypto.randomUUID():null;
+      const {response,result}=await analysisReply(endpoint,file,isCurrent,localJob);
       if(isCurrent() && result?.reference?.exact && !catalog.length)await catalogReady;
       if(!isCurrent())return;
-      if(response.status===503)showService(false);
+      if(response.status===503){showService(false);scheduleServiceCheck(5000);}
       if(edit!==componentRevision){analysisStatus('已保留当前构件修改。');return}
-      if(!response.ok||!result?.building)throw Error(result?.error||'本地识别服务无响应，请检查网页是否由项目启动。');
+      if(!response.ok||!result?.building)throw Error(analysisProblem(response,result));
       showService(true);
       const d=result.building;
       validateComponents(d.components);
@@ -736,6 +785,7 @@ async function recognizePhoto(mode){
         : `识别到 ${components.length} 个构件（${examples}），已生成 ${Number(playbackLimit.toFixed(1))} 秒演奏，点击播放。`;
       analysisStatus(message);
     }catch(error){
+      if(isCurrent())scheduleServiceCheck(5000);
       if(isCurrent())analysisStatus('识别未完成。'+(error instanceof TypeError?'识别连接中断，请重试。':error.message));
     }finally{
       if(isCurrent())setAnalysisBusy(false);
@@ -846,21 +896,26 @@ function playSample(e,key,t,d,profile,output,scheduled){
   node.start(t,skip);node.stop(t+length);scheduled.push(node);
 }
 if(!window.BUILDINGSCORE_STANDALONE){
+  let serviceRetry;
+  scheduleServiceCheck=delay=>{clearTimeout(serviceRetry);serviceRetry=setTimeout(checkService,delay)};
   async function checkService(){
+    clearTimeout(serviceRetry);
     const ticket=analysisTicket;
     if(analysisBusy)return;
     let health;
     try{
-      health=await (await fetch('/api/health')).json();
+      health=await (await fetch('/api/health',{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(9000)})).json();
     }catch{}
     if(ticket!==analysisTicket)return;
     const threshold=$('threshold');
     // Detector and SAM 3 scores use different calibrations. Apply the backend
     // default only while the user has left the field at its original value.
-  if(health?.backend==='grounding-dino-sam2'&&threshold.value===threshold.defaultValue){
+    if(health?.backend==='grounding-dino-sam2'&&threshold.value===threshold.defaultValue){
       threshold.defaultValue='0.25';
     }
+    recoverResults=health?.recoverResults===true;
     showService(Boolean(health?.modelReady));
+    if(!health?.modelReady&&!document.hidden)scheduleServiceCheck(15000);
   }
   checkService();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkService()});

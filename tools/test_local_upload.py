@@ -18,6 +18,7 @@ from PIL.PngImagePlugin import PngInfo
 # Counts are validation criteria only and never enter the recognition process.
 PHOTOS = {
     "temple": (29, {"roof", "staircase", "column", "stone balustrade"}, 11),
+    "temple-mpo": (20, {"roof", "staircase", "stone balustrade"}, 5),
     "temple-full": (32, {"roof", "staircase", "column", "stone balustrade", "door"}, 7),
     "colosseum": (28, {"column", "window", "curved facade"}, 3),
     "fallingwater": (12, {"stone wall", "glass facade", "balcony"}, 3),
@@ -95,9 +96,15 @@ def prepare_photos(source, directory, stamp=None):
     if stamp is not None:
         metadata.add_text("BuildingScore upload test", str(stamp))
     for name in PHOTOS:
-        asset = name.removesuffix("-full")
+        asset = name.removesuffix("-full").removesuffix("-mpo")
         with Image.open(source / "BuildingScore_v03/assets" / (asset + ".jpg")) as image:
             photo = image.convert("RGB")
+            if name == "temple-mpo":
+                # A differently sized second frame catches accidental frame selection.
+                photo.save(directory / "temple-mpo.jpg", format="MPO", save_all=True,
+                           append_images=[Image.new("RGB", (32, 32))], quality=94,
+                           comment=str(stamp or "mpf"))
+                continue
             if name == asset:
                 photo = photo.resize((960, round(960 * image.height / image.width)))
             photo.save(directory / (name + ".png"), pnginfo=metadata)
@@ -174,6 +181,8 @@ def verify_browser(url, photos, backend, browser_channel, record):
         page.wait_for_selector("#perform:enabled")
         minima = PHOTOS["temple"]
         results["temple"] = upload_piece(page, photos / "temple.png", backend, *minima, record)
+        results["temple-mpo"] = upload_piece(page, photos / "temple-mpo.jpg", backend,
+                                             *PHOTOS["temple-mpo"], record)
         page.locator("#proMode").click()
         page.locator("#prompts").fill("roof,column,window")
         assert float(page.locator("#threshold").input_value()) == .5
@@ -197,7 +206,7 @@ def main():
     parser.add_argument("--backend", default="sam3-torch", choices=["sam3-torch"])
     parser.add_argument("--browser", default="chrome")
     parser.add_argument("--install", action="store_true")
-    parser.add_argument("--photos", type=Path, help="Use identical PNG fixtures on both platforms.")
+    parser.add_argument("--photos", type=Path, help="Use identical photo fixtures on both platforms.")
     parser.add_argument("--report", type=Path, help="Save detected components and the exported score.")
     args = parser.parse_args()
     package = args.package.resolve()

@@ -2,6 +2,19 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const f=readFileSync(process.argv[2]||new URL('./app.mjs',import.meta.url),'utf8')
 const block=f.slice(f.indexOf('function analysisProblem('),f.indexOf('async function recognizePhoto('))
+const service=f.slice(f.indexOf('function showService('),f.indexOf('const partColors='))
+const ui={uploadPurpose:{},aiStatus:{textContent:'检查中'}}
+const show=new Function('$','photoFile','uploadPurpose','modelStatus',service+';return showService')(
+  key=>ui[key],new Blob(['library photo']),'上传','检查中')
+show(false)
+assert.match(ui.aiStatus.textContent,/离线/)
+show(true)
+assert.match(ui.aiStatus.textContent,/就绪/)
+assert.equal(ui.uploadPurpose.textContent,'上传')
+ui.aiStatus.textContent='已生成乐谱'
+show(false)
+show(true)
+assert.equal(ui.aiStatus.textContent,'已生成乐谱')
 const id='1234567890123-00000000-0000-0000-0000-000000000000'
 const pending=()=>Response.json({jobId:id},{status:202})
 const fault=(code=502)=>new Response('<html>not data</html>',{status:code})

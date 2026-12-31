@@ -13,9 +13,12 @@ let scheduleServiceCheck=()=>{}, recoverResults=false;
 const uploadPurpose=$('uploadPurpose').textContent;
 const backendNames={'sam3-torch':'SAM 3','sam3-mlx':'SAM 3 MLX','grounding-dino-sam2':'Grounding DINO + SAM 2.1'};
 function showService(ready){
+  const previous=modelStatus;
   modelStatus=ready?'照片识别已就绪。':'识别服务暂时离线。';
   $('uploadPurpose').textContent=ready?uploadPurpose:'音乐生成暂时离线';
-  if(!photoFile)$('aiStatus').textContent=modelStatus;
+  // A library photo is also a File. Refresh a stale health label, but keep
+  // any specific analysis result or user-edit message already on screen.
+  if(!photoFile||$('aiStatus').textContent===previous)$('aiStatus').textContent=modelStatus;
 }
 const partColors={foundation:'#527663',pedal:'#839373',lead:'#bc672a',counter:'#986b82',echo:'#637da6',rhythm:'#aa7048'};
 const previewLayers=['lead','echo','counter','rhythm','pedal','foundation'];
